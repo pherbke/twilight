@@ -1,0 +1,20 @@
+{
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_sha256": "bf59d1dc3a6e8bfee20513c35131bf278f64f6975816ad507cfb3ee3345c21a8",
+  "named_theorems": 12,
+  "main_theorem_axioms": [
+    "'Twilight.candidate_eligible_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Twilight.select_sound' does not depend on any axioms",
+    "'Twilight.select_complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Twilight.select_newest' does not depend on any axioms",
+    "'Twilight.evidence_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Twilight.roots_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Twilight.stale_never_eligible' depends on axioms: [propext, Quot.sound]",
+    "'Twilight.physical_age_bound' depends on axioms: [propext, Quot.sound]",
+    "'Twilight.physical_age_budget' depends on axioms: [propext, Quot.sound]"
+  ],
+  "admitted_proofs": 0,
+  "custom_axioms": 0,
+  "python_model_concrete_checks": 588,
+  "scope": "Consecutive-history integer model only. No Python refinement proof, identity/hash/signature model, cryptographic circuit or ZK security theorem."
+}

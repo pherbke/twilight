@@ -1,0 +1,35 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth,
+  height=4.5cm,
+  ybar stacked,
+  bar width=28pt,
+  ymin=0,ymax=100,
+  symbolic x coords={1,4,24},
+  xtick=data,
+  xlabel={Retained hourly checkpoints $k$},
+  ylabel={Model trials (\%)},
+  enlarge x limits=0.4,
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\small},
+  label style={font=\small},
+  legend columns=3,
+  legend style={font=\footnotesize,draw=none,fill=none,
+    at={(0.5,-0.31)},anchor=north}]
+\addplot[draw=twgreen,fill=twgreen,
+ nodes near coords={\pgfmathprintnumber[fixed,fixed zerofill,precision=1]{\pgfplotspointmeta}},
+ every node near coord/.append style={font=\footnotesize,text=white,anchor=center}]
+ coordinates {\twOfflineSixCoordinates};
+\addplot[draw=tworange,fill=tworange!25,postaction={pattern=north east lines,pattern color=tworange!70}]
+ coordinates {\twStaleCoordinates};
+\addplot[draw=twgray!65,fill=black!8] coordinates {\twNoCommonCoordinates};
+\legend{Fresh overlap,Stale only,No overlap}
+\end{axis}
+\end{tikzpicture}
+\caption{Modeled overlap under independent exponential lags. Each bar: 100,000 trials, 6 h offline, 6 h mean lag, 24 h age bound; witnesses for all retained checkpoints. No verification is executed.}
+\Description{Three stacked bars partition model trials into fresh overlap, stale-only overlap and no overlap at retention depths 1, 4 and 24. Fresh overlap rises from 8.1 through 44.0 to 90.5 percent. At depth 24, 7.5 percent have only stale overlap and 2.0 percent have none. Green fill, orange hatching and gray fill distinguish outcomes in color and grayscale. Each bar represents 100,000 exponential-lag model trials with offline duration and mean synchronization lag of 6 hours and a 24-hour age bound. Usable evidence is assumed for every retained checkpoint. These are modeled opportunities, not executed credential proofs.}
+\label{fig:availability}
+\end{figure}

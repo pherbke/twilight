@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic typed non-private extension; no network, timing, deployment or security-benefit measurement.",
+  "seed": 20271016,
+  "trials_per_cell": 1000,
+  "cells": 63,
+  "distinct_lag_pairs": 3000,
+  "paired_policy_trial_cells": 63000,
+  "executed_portable_completions": 48591,
+  "assumptions": "Hourly checkpoints; epoch anchor=10000; k=24; d=s=6h; Delta=24h; newest-m evidence. Approval exists exactly when epoch modulo stride equals phase; all phases are enumerated. Each approval pattern is a separate counterfactual. Tokens available during preparation, valid through receipt. Zero clock error, no proof failure, no transport failure, no approval-generation latency. All credential status bits clear.",
+  "invariants": [
+    "fixed_ready <= portable_ready <= issuer_carried_ready per paired trial",
+    "stride=1 portable_ready equals issuer_carried_ready per paired trial",
+    "fixed selection matches the unchanged kernel per paired trial",
+    "all modeled portable-ready cases complete signature/status verification"
+  ],
+  "source_sha256": {
+    "extensions/portable_admission/experiment.py": "0a530350b48c7ed0f0cb0a86b916f6d110949f485b26b04ed33df8c1be003959",
+    "extensions/portable_admission/admission.py": "6c881e29b542373435c163d556716c4036bf1376ac4fbbe61bc9501c9ade60ec",
+    "extensions/portable_admission/test_admission.py": "df626161e63d25a27c29978f6ab073bd044cb212cae82ee21cae04c75af4f529",
+    "evaluation/simulate_availability.py": "099a3558f0552f68109139249c100301a75f0229c0ce3715b49705e3e0d76c84",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  },
+  "results_sha256": "3348e830e8d21a96cf8f2dca10a37fd2fd83af4138005228535590e04041b078"
+}

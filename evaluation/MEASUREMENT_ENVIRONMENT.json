@@ -1,0 +1,13 @@
+{
+  "recorded_date": "2026-10-14",
+  "python": "3.12.4",
+  "architecture": "arm64",
+  "os": "macOS 26.6.2",
+  "cryptography": "43.0.3",
+  "core_runs": 20000,
+  "core_warmups": 2000,
+  "bitstring_runs": 5000,
+  "bitstring_warmups": 500,
+  "timing_note": "Local microbenchmarks run sequentially after simulation completed; no end-to-end or physical-device claim. Original measurements preserved in local revision archive.",
+  "simulation": "324 scenarios, 100000 trials each; full byte-identical reproduction on 2026-10-14."
+}

@@ -1,0 +1,16 @@
+'Twilight.candidate_eligible_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twilight.select_sound' does not depend on any axioms
+'Twilight.select_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twilight.select_newest' does not depend on any axioms
+'Twilight.evidence_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twilight.roots_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twilight.stale_never_eligible' depends on axioms: [propext, Quot.sound]
+'Twilight.physical_age_bound' depends on axioms: [propext, Quot.sound]
+'Twilight.physical_age_budget' depends on axioms: [propext, Quot.sound]
+'TwilightExact.select_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwilightExact.select_complete' depends on axioms: [propext, Quot.sound]
+'TwilightExact.select_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwilightExact.no_witness_no_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwilightExact.acceptance_checks' depends on axioms: [propext, Quot.sound]
+'TwilightExact.accepted_physical_age' depends on axioms: [propext, Quot.sound]
+'TwilightExact.acceptance_evidence' depends on axioms: [propext, Quot.sound]

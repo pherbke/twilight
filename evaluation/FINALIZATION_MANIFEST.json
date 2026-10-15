@@ -1,0 +1,19 @@
+{
+  "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+  "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+  "evaluation/analytical_availability.py": "1e02fce58186ef4e2b04fb17247050fe096dfc0334f4fcf2b7a18b4324026796",
+  "evaluation/analytical-results.csv": "b3cb3d9c7e10c8c33dd9ac4cef4c607846549dd9da6a4664d49ae39e52e775f6",
+  "evaluation/coverage_cases.py": "41384787e04841695167c7fc72fa30adbcca65ceda303767c0c16aae87777814",
+  "evaluation/coverage-cases.json": "1720bcc51774c915da68c139aab436f71b6ff5f8e3a2f33adee50c59e5aca5ef",
+  "evaluation/completed_verification.py": "6bee1bff2b68b2121352064ba02bc4c818074fe61c47c7d612082691f7196a72",
+  "evaluation/completion-results.csv": "6caeca3a8a5ebf657c8c6c06b06663194ff3e0a750493d6d2bf672d4fa48fa92",
+  "evaluation/completion-timings.csv": "dffa5d0f4ef2badf00571d36723610cb504c14675d8cd8810ec7d513c7289517",
+  "evaluation/COMPLETION_ENVIRONMENT.json": "92a271d8f1cf5069cc0141df0a061b3fe0660602153029afc01efeab6440383a",
+  "formal/lean/Twilight.lean": "bf59d1dc3a6e8bfee20513c35131bf278f64f6975816ad507cfb3ee3345c21a8",
+  "formal/lean/validation.json": "85b04b3ecf88bdea527d2a2fae58ce17ba20f9c1e0bd4c0987343042ef4fbca9",
+  "formal/lean/ExactSelection.lean": "512733130e621c42e4dca8e86a96e31011a5443c2c32c6dafa1856f51e90274d",
+  "formal/lean/lakefile.toml": "6d65639617ae83f112c79a3c979f9ffe4a2bf7f83c191c117baae8e3e3a70fc8",
+  "formal/lean/lake-manifest.json": "37838d6b6d139ae1c3308dbe0f19b5cce5b221cf1a2df0dbbd1f3ba7f070acd9",
+  "formal/lean/check_exact.py": "598e98a912287bb48902fcec6e1cee162c7a69306e25679a4e81d976041111fe",
+  "formal/lean/exact-validation.json": "ec7cfc8fd0ef00cf97fd8229d0510f91949a76d0321ae8443f379c8e62df2a6b"
+}

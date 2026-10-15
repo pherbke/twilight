@@ -1,0 +1,9 @@
+name = "twilight"
+version = "0.1.0"
+defaultTargets = ["Twilight", "ExactSelection"]
+
+[[lean_lib]]
+name = "Twilight"
+
+[[lean_lib]]
+name = "ExactSelection"

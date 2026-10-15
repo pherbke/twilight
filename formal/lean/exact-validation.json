@@ -1,0 +1,33 @@
+{
+  "lean_version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "named_theorems": 24,
+  "main_theorems": 16,
+  "admitted_proofs": 0,
+  "custom_axioms": 0,
+  "allowed_foundational_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "python_selector_cases": 578,
+  "python_outcomes": {
+    "FORK_DETECTED": 17,
+    "OFFER_EXPIRED": 256,
+    "NO_COMMON_EPOCH": 105,
+    "UNKNOWN_STALE": 100,
+    "MISSING_WITNESS": 40,
+    "AGREED": 60
+  },
+  "receipt_guard_cases": 100,
+  "generated_examples_sha256": "6b44c79b0ff263f0a368aa82093ec44fccfa2721a7e89feebba82f65a6929c65",
+  "source_hashes": {
+    "formal/lean/Twilight.lean": "bf59d1dc3a6e8bfee20513c35131bf278f64f6975816ad507cfb3ee3345c21a8",
+    "formal/lean/ExactSelection.lean": "512733130e621c42e4dca8e86a96e31011a5443c2c32c6dafa1856f51e90274d",
+    "formal/lean/check_exact.py": "598e98a912287bb48902fcec6e1cee162c7a69306e25679a4e81d976041111fe",
+    "formal/lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "formal/lean/lakefile.toml": "6d65639617ae83f112c79a3c979f9ffe4a2bf7f83c191c117baae8e3e3a70fc8",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2"
+  },
+  "scope": "Lean executable list selector and receipt guard. Conflict/authentication admission is external. Concrete Python comparisons are not a refinement proof. Proof adapter soundness, canonical metadata binding, clocks, replay state, cache persistence and cryptography remain external."
+}

@@ -1,0 +1,23 @@
+\begin{table}[!t]
+\caption{Protocol outcomes and safe defaults. Failure does not imply revocation.}
+\label{tab:outcomes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.24\columnwidth}@{}}
+\toprule
+Outcome & Condition & Default \\
+\midrule
+\textcolor{twgreen}{\texttt{VALID}} & Fresh offered state; credential and non-revocation checks pass & Relying-party policy \\
+\textcolor{twred}{\texttt{REVOKED}} & Authenticated negative status at the selected checkpoint & Deny \\
+\textcolor{twred}{\texttt{REJECTED\_}\texttt{EVIDENCE}} & Credential/status evidence fails; no status inferred & Deny \\
+\textcolor{twblue}{\texttt{NO\_COMMON\_}\texttt{EPOCH}} & No holder-retained identity is offered & Deny or defer \\
+\textcolor{tworange}{\texttt{UNKNOWN\_STALE}} & Shared state fails issuance, expiry or maximum-age checks & Deny or supervised exception \\
+\textcolor{tworange}{\texttt{MISSING\_}\texttt{WITNESS}} & Fresh overlap, no usable witness (holder report) & Deny or defer \\
+\textcolor{tworange}{\texttt{OFFER\_EXPIRED}} & Response arrives after $T_V+\tau$ & Restart \\
+\textcolor{twred}{\texttt{ROLLBACK\_}\texttt{DETECTED}} & New preparation state below protected high-water mark & Deny; audit \\
+\textcolor{twred}{\texttt{FORK\_DETECTED}} & Conflicting digests/links for one issuer/epoch & Deny; retain evidence \\
+\bottomrule
+\end{tabular}
+\end{table}

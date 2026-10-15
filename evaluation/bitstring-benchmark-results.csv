@@ -1,0 +1,2 @@
+bit_length,revoked_count,encoded_list_bytes,signature_bytes,trials,verify_median_us,verify_p95_us
+131072,1298,2484,64,5000,355.208,393.541

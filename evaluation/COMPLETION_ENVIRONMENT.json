@@ -1,0 +1,30 @@
+{
+  "scope": "Synthetic non-private authenticated profile; one registry per issuer. No network, private proof, mobile or interoperability measurement.",
+  "python": "3.12.4",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cryptography": "43.0.3",
+  "warmups": 0,
+  "presentation": {
+    "n": 6434,
+    "median_us": 357.166,
+    "p95_us": 398.666
+  },
+  "verification": {
+    "n": 6434,
+    "median_us": 892.459,
+    "p95_us": 976.75
+  },
+  "response_bytes_min": 1236,
+  "response_bytes_max": 1236,
+  "source_hashes": {
+    "evaluation/completed_verification.py": "6bee1bff2b68b2121352064ba02bc4c818074fe61c47c7d612082691f7196a72",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  }
+}

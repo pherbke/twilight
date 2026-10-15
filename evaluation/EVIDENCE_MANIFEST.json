@@ -1,0 +1,41 @@
+{
+  "recorded_date": "2026-10-14",
+  "scope": "Current readiness-aware kernel with separately recorded timings; original CSVs remain frozen historical evidence.",
+  "files": {
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a",
+    "evaluation/availability-results.csv": "f5d84e10240b82ed0006455c61a6f8f17e7ab08b801a7df6bb92c8dcb58a76b3",
+    "evaluation/core-benchmark-results.csv": "7cb32365068d07773bb6c70c883d2b0466285d5531e98637d2d374b9be2c8279",
+    "evaluation/bitstring-benchmark-results.csv": "2fa0594b7ed5f233f9bb0a86fbebed57e5834414253b562cd585efb5dad94270",
+    "evaluation/simulate_availability.py": "099a3558f0552f68109139249c100301a75f0229c0ce3715b49705e3e0d76c84",
+    "evaluation/benchmark_core.py": "b34ccd2e37227b40ca426e3a849d900a77f42b167cadd22aa1d31452ef2d2e08",
+    "evaluation/benchmark_bitstring.py": "31a15850f094c7624d4c4e11c8dc82e2ccc6751342dec8c406d213c717f1cf28",
+    "evaluation/compare_policies.py": "f397c74fb438b665d0292898a6fe6375b0ff2fdc7b187dd5a40b472acdb2c964",
+    "evaluation/policy-comparison.csv": "0a41d331a378ceea6a56005fe81355fa3c532ae23d2082148a6121c33cd43726",
+    "evaluation/measure_evidence_sizes.py": "ff0cf951438ecb002e2cafe391324407183054fb1cec853f5e228bb9bd2a7dbc",
+    "evaluation/evidence-sizes.json": "3abf94f4fd80d01eed7b0bfc9be1ac0eb058c9a44563038c5bdd52c4894b2351",
+    "tests/test_state_transitions.py": "bc21b57fc336dafef7e312aa47d9f01f31a3487a84285f384298a2e09b898f01",
+    "tests/test_policy_comparison.py": "baa9086171449ab5d99a82d54490f8653d27e3f77e6aeec1f58977a5b21b98e2",
+    "evaluation/historical_witnesses.py": "3d626a6db9d47c9161332cd746250213573420cbe815e4ba7c158325ae328565",
+    "evaluation/historical-witnesses.json": "7dc25bcd45a6bfaf018deaf8a2930ffbd7a6cac75e1e08cace1f80719ef28763",
+    "evaluation/witness-retention.csv": "965ca952342f64fdbda6c09304f6a5b3059649d7862cfe2eba574e270b10d6ec",
+    "tests/test_historical_witnesses.py": "1b8892103ad54793db304bc92397d550581a1ba912caad965be106d0eb8d6e49",
+    "evaluation/benchmark_witness_core.py": "5aeaa7a5745ab23d8da732e0f7ca79163d412bdf3edfb864741b53c63096d308",
+    "evaluation/witness-core-benchmark-results.csv": "ca71d776a52c0bf56caaf632a49517d8809f9ed3fed4e9cac3caa20da3e96825",
+    "evaluation/witness-bitstring-benchmark-results.csv": "6a3070355c243e6f3bfa4e4edbc68047667e90f9382249829dee3bdd86c64023",
+    "evaluation/summarize_witness_retention.py": "56c4a78c9c7b8b0b92223a92ff73910b2a79a49741550cc5dbb11786d11f8222",
+    "evaluation/witness-conditional.csv": "22f53fce4b82ef43bbb1e64357cca3f588d09d288b7b1aa81deecc5695d1b6ae",
+    "tests/test_witness_selection.py": "599aaf9a6401124b1b3c8797f1db54cb192981c2628f8eeb489d503c69dd620d"
+  },
+  "review_addendum": "Added paired policy outcomes and deterministic byte accounting; original executable kernel, adapter and measured CSVs unchanged.",
+  "witness_addendum": "Standalone non-private historical state fixture and paired evidence-retention model; original kernel, adapter and timings unchanged.",
+  "historical_source_hashes": {
+    "src/twilight/agreement.py": "dfa61a2ba525834811cd57efcecd9a509536df7bd4208a48ed9ec2c14ca300e2",
+    "src/twilight/model.py": "34016ef3f07726a52bccd5ad29e2f27fd0b7437dd450be1be2048c082f762764"
+  },
+  "readiness_interface_addendum": "Kernel/model changed after historical studies; active timings are witness-core-benchmark-results.csv and witness-bitstring-benchmark-results.csv. Earlier addenda describe previous revisions only."
+}
