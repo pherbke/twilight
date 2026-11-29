@@ -1,0 +1,20 @@
+{
+  "python": "3.12.4",
+  "cryptography": "43.0.3",
+  "anoncreds_wrapper": "0.2.3",
+  "native_version": "0.2.3",
+  "decision_rows": 40,
+  "sha256": {
+    "evaluation/status-lifecycle-20261125/run.py": "69885860616cc4c07394612c10d6afaa48019776718b3f34ac9f658cbaa1dad4",
+    "extensions/portable_admission/admission.py": "6c881e29b542373435c163d556716c4036bf1376ac4fbbe61bc9501c9ade60ec",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  },
+  "decisions_sha256": "90bff3b51b3aa1e8de8416e4245fd5a70a42e4b69baea81e4a2001a313273f87"
+}

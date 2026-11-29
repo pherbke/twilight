@@ -1,9 +1,12 @@
 name = "twilight"
 version = "0.1.0"
-defaultTargets = ["Twilight", "ExactSelection"]
+defaultTargets = ["Twilight", "ExactSelection", "DenialMemory"]
 
 [[lean_lib]]
 name = "Twilight"
 
 [[lean_lib]]
 name = "ExactSelection"
+
+[[lean_lib]]
+name = "DenialMemory"

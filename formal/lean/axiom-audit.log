@@ -14,3 +14,7 @@
 'TwilightExact.acceptance_checks' depends on axioms: [propext, Quot.sound]
 'TwilightExact.accepted_physical_age' depends on axioms: [propext, Quot.sound]
 'TwilightExact.acceptance_evidence' depends on axioms: [propext, Quot.sound]
+'TwilightDenial.restored_decisions' depends on axioms: [propext, Quot.sound]
+'TwilightDenial.remembered_iff' depends on axioms: [propext, Quot.sound]
+'TwilightDenial.no_reauthorization' depends on axioms: [propext, Quot.sound]
+'TwilightDenial.valid_control_allowed' depends on axioms: [propext, Quot.sound]

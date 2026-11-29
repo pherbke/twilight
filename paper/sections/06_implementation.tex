@@ -1,23 +1,8 @@
-\section{Reference Implementation}
-\label{sec:implementation}
-The \href{https://anonymous.4open.science/r/twilight-260C/README.md}{anonymous artifact} separates a selection kernel, status-only adapter, and authenticated non-private profile. The Python 3.11+ kernel uses immutable typed inputs and canonical JSON offers. The kernel checks lifetime, exact intersection, freshness, and observed conflicts. Its bounded in-memory store checks predecessor links, requires authorization for gaps, and preserves a high-water mark across eviction. A proof interface passes the checkpoint and complete offer to the adapter for credential-specific verification.
+\section{Reference Implementation}\label{sec:implementation}
+The Python kernel checks typed checkpoints and canonical JSON offers. It detects conflicts in observed checkpoints and selects fresh offered identities with usable witnesses. The store preserves its \mbox{high-water mark} and checks predecessor links. If the caller omits the witness check, it must supply equivalent evidence of availability.
 
+The adapter applies deterministic gzip and base64url encoding to a 131,072-bit list and signs the checkpoint with Ed25519. Field \texttt{root} holds body digest $h_e$ and $R_e$ contains the list. Before reading a bit it checks signature, metadata, size, admission, age and offer digest. Its test format uses raw base64url and least-significant-bit indexing. We translated W3C indices and omitted JSON-LD and Data Integrity proofs~\cite{w3c-bsl}. In a binding test, the status-only adapter accepted a response for a different offer after the public digest was recomputed.
 
+The evaluated non-private profile adds authentication at both endpoints. An issuer-signed credential binds the holder key, index and lifetime. The verifier signs the offer. The holder signs the offer, checkpoint and credential. Verification checks these bindings, time bounds and session reuse, with size limits before decoding. Desktop tests used synthetic credentials, pinned keys, one registry per issuer, controlled clocks and serialised in-memory sessions. The exposed key and index identify repeated uses. Private denial requires a sound credential-bound proof and a way to recognise revoked assignments across unlinkable presentations.
 
-An optional readiness callback filters fresh common checkpoints after conflict checks. Without it, callers assert that supplied checkpoints have usable evidence. Readiness neither authenticates credentials nor guarantees later proof construction. Tests cover selection, fork and rollback checks, witness gaps, callback failure, and 588 matches against the consecutive-history model. A deployable wire profile still requires normative encoding, protected persistence, and bounded parsing.
-
-\subsection{Signed Bitstring adapter}
-The non-private adapter exercises the path from a selected checkpoint to a status bit. The issuer constructs a 131,072-bit list, compresses it with deterministic gzip, applies base64url encoding, and signs the canonical checkpoint body with Ed25519. The SHA-256 hash of that body is $h_e$; its encoded list is $R_e$. The implementation field \texttt{root} denotes $h_e$, not a Merkle root. The holder returns the signed checkpoint, a status index, and $\mathsf{H}(\operatorname{encode}(O))$. The verifier checks receipt bounds, supported version and suite, signed metadata, signature and decoded size, offered identity, freshness, and the public offer digest before reading the bit.
-
-The status-only adapter rejects \twSecurityComponentNegativeCases{} negative fixtures, but accepts one public-digest rebinding without holder authentication. The rebinding fixture demonstrates why a public consistency digest alone cannot bind a presentation to its holder; the authenticated profile below supplies that binding.
-
-The representation omits W3C JSON-LD and Data Integrity proofs. The adapter exposes the status index without authenticating its credential assignment; wallet interoperability is not established.
-
-
-
-
-\subsection{Authenticated non-private profile}
-A separate experimental profile pins issuer and verifier keys and uses one status registry per issuer. The issuer signs the holder public key, status index, and credential lifetime. The verifier signs the complete offer. The holder signs a domain-separated digest of the offer, selected signed checkpoint, and signed credential. Acceptance checks issuer, verifier, and holder signatures, credential-to-index binding, status, and conservative receipt-time bounds, then consumes the encounter. Public-digest recomputation no longer permits replay under a changed offer. Duplicate acceptance is rejected within the serialized in-memory session.
-
-The profile caps signed-body and decoded-list sizes before full decoding. An exceeded budget yields local \texttt{RESOURCE\_DEFERRED}; it does not imply revocation. Typed inputs, pinned keys, and controlled clocks limit this profile. The profile exposes the index and holder key; standard wallet interoperability remains untested.
-
+Claude Opus 5.5 assisted with the wallet implementation. We used Codex 0.171.0-alpha.13.2 for Lean proofs, evaluation code, Wi-Fi timing and Wilson interval plots. Prompts to GPT-6.2 Astra on 28 November 2026 included ``show the denial-memory property in Lean'' and ``60 over local Wi-Fi instead of USB'' (translated excerpts).

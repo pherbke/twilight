@@ -1,69 +1,25 @@
 \section{The Twilight Protocol}
-How do prepared devices turn retained evidence into a status decision? Figure~\ref{fig:flow} separates preparation from four encounter steps: the verifier offers admitted identities, the holder selects a checkpoint and responds with evidence, and the verifier validates it at receipt. Devices authenticate state independently; preparation services need not be shared.
-
+Before disconnection both devices authenticate issuer checkpoints. Offline, the verifier offers the checkpoint identities it admits. The holder selects one and returns evidence for the verifier to check at receipt (Figure~\ref{fig:flow}).
 \input{figures/fig_preparation_encounter.tex}
 
-\subsection{Preparing the checkpoint window}
-Preparation authenticates each checkpoint before insertion. Initial insertion establishes the high-water mark. An identical current identity is idempotent; a higher adjacent epoch must name the recorded predecessor digest. A forward gap requires an external authenticated consistency decision. Newly received lower epochs are rejected, including backfill; gap authorization does not override this rule. Historical lookup reads retained state without changing the mark. Eviction removes the oldest retained entry but preserves the mark. An observed conflicting digest is rejected before rollback classification; evidence of that conflict must be preserved externally. Failed insertions leave admitted state unchanged.
+\paragraph{Preparation.}
+The first checkpoint sets the \mbox{high-water mark}. Inserting the same checkpoint again leaves it unchanged. The next epoch must name the recorded predecessor. A forward gap requires external authenticated consistency approval. Lower incoming epochs, including backfill, are rejected. Historical lookup and eviction never lower the mark. Observed conflicting digests are rejected before rollback classification; conflict evidence must be preserved externally. Failed insertions leave state unchanged.
 
-Content addressing checks byte integrity against a trusted digest; issuer authentication establishes checkpoint origin. Neither check establishes that the holder has usable evidence. The verifier also checks membership in $S_V$.
-
-\subsection{Offering and selecting a checkpoint}
-The verifier specifies which retained checkpoints it accepts and under what conditions. The verifier samples a challenge $n_V$ with at least 128 random bits and constructs
+\paragraph{Offer and selection.}
+The verifier authenticates the following offer using an unpredictable challenge of at least 128 bits
 \[
 O=(v,I,n_V,T_V,\tau,\Delta,S_V,\mathcal{P},ctx).
 \]
-The offer contains protocol version $v$, issuer $I$, offer time $T_V$, lifetime $\tau$, maximum age $\Delta$, acceptable checkpoint identities $S_V$, and supported proof suites $\mathcal{P}$. The context $ctx$ identifies the relying-party purpose and separates protocol uses. An authenticated channel, verifier signature, or message authentication code protects the offer.
+Fields identify version, issuer, challenge, offer time, lifetime, age limit, admitted identities, proof suites and relying-party purpose. Canonical encoding fixes field order, time precision and domain separation. A wire profile must cap encoded size, identities, suites and parsing work; the typed kernel does not supply those limits.
 
-The canonical encoding $\operatorname{encode}(O)$ gives each offer one unambiguous byte representation, fixing field order, time precision, and domain separation. Here $\|$ concatenates unambiguously encoded fields. Offers name checkpoint digests $h_e$, not bare status commitments $R_e$. Each adapter must bind its status evidence to $R_e$ and the authenticated body; profiles are not interchangeable.
+The holder rejects expired offers and observed conflicts, intersects $W_H$ with $S_V$, applies advisory local time checks and filters by $E_H$. It selects the greatest eligible $(e,t_e)$. If no eligible witness remains, the holder defers. Holder-clock skew can abort selection. The verifier enforces freshness on its own clock at receipt. Since the holder can withhold newer evidence, a service requiring the latest checkpoint must offer it alone.
 
-Offer processing must remain bounded even for unauthenticated inputs. A deployable profile must cap checkpoint identities, proof suites, encoded size, and parsing work. The typed reference kernel does not implement these wire-input limits.
-
-The offer reveals $S_V$ to the holder. A suitable private status proof can conceal the credential index and witness, but cannot hide checkpoint identities already disclosed in the offer.
-
-To select, the holder searches admitted shared history for the newest checkpoint with usable evidence. Algorithm~\ref{alg:selection} first rejects observed conflicts, intersects the authenticated window with $S_V$, applies holder-local time checks, and filters for witnesses. If time-eligible common checkpoints exist but none has usable evidence, selection returns \texttt{MISSING\_WITNESS}. Holder time filtering is advisory: no holder-clock bound is assumed, so skew can abort selection. Only verifier receipt checks establish physical freshness. An honest holder selects the greatest eligible $(e,t_e)$ pair. A malicious holder can conceal newer evidence; a policy forbidding older state must exclude it from $S_V$.
-
-\begin{algorithm}[t]
-\caption{Holder selection with advisory time filtering}
-\label{alg:selection}
-\small
-\algrenewcommand{\algorithmiccomment}[1]{\hfill\textcolor{twgray}{$\triangleright$ \textit{#1}}}
-\begin{algorithmic}[1]
-\Require authenticated $O$; window $W_H$; usable evidence $E_H$; time $T_H$
-\If{$O$ is malformed or $T_H<T_V$ or $T_H>T_V+\tau$}
-  \State \Return abort or \texttt{OFFER\_EXPIRED}
-\EndIf
-\Statex \textcolor{twgray}{$\triangleright$ \textit{Check conflicts before filtering history.}}
-\If{the authenticated inputs expose two digests for one $(I,e)$}
-  \State \Return \texttt{FORK\_DETECTED}
-\EndIf
-\State $M\gets\{C\in W_H\mid id(C)\in S_V\}$
-\If{$M=\emptyset$}
-  \State \Return \texttt{NO\_COMMON\_EPOCH}
-\EndIf
-\Statex \textcolor{twgray}{$\triangleright$ \textit{Advisory time filter; verifier rechecks at receipt.}}
-\State $F\gets\{C\in M\mid t_C\le T_H\le x_C\land T_H-t_C\le\Delta\}$
-\If{$F=\emptyset$}
-  \State \Return \texttt{UNKNOWN\_STALE}
-\EndIf
-\State $A\gets F\cap E_H$ \Comment{Require usable evidence}
-\If{$A=\emptyset$}
-  \State \Return \texttt{MISSING\_WITNESS}
-\EndIf
-\State $C^*\gets\arg\max_{C\in A}(e_C,t_C)$
-\State \Return \texttt{AGREED}$(C^*)$ \Comment{Selection, not acceptance}
-\end{algorithmic}
-\end{algorithm}
-
-To respond, the holder constructs adapter evidence $\pi$ and sends $(C^*,\pi)$. The evidence must bind credential authenticity, holder possession, and the credential's status assignment to the selected state and encounter. For credential $cred$ and status witness $w$, the required adapter relation is
+The response $(C^*,\pi)$ must bind credential authenticity, holder possession and status assignment to the selected state and encounter. For credential $cred$ and witness $w$, the adapter must establish
 \[
-\mathcal{R}(R_e,d_O;\,cred,w)=1,\qquad
-d_O=\mathsf{H}(dom\|\operatorname{encode}(O)\|I\|e\|h_e).
+\mathcal{R}(R_e,d_O;cred,w)=1,\qquad
+ d_O=\mathsf{H}(dom\|\operatorname{encode}(O)\|I\|e\|h_e),
 \]
-With domain tag $dom=\texttt{Twilight/v1}$, the digest $d_O$ covers the selected issuer, epoch, checkpoint digest, and complete offer. The authenticated body binds $R_e$ and metadata to $h_e$; $d_O$ binds $h_e$ to the offer. Proof binding prevents transfer to a different challenge, policy, acceptable set, or context. The relation depends on the adapter. A private adapter must hide indices, witnesses, undisclosed attributes, and stable identifiers.
+where $dom=\texttt{Twilight/v1}$ and $\|$ denotes unambiguous concatenation. The authenticated body binds $R_e$ to $h_e$; $d_O$ binds that identity to the offer. A private adapter would additionally hide indices, witnesses, undisclosed attributes and stable identifiers.
 
-\subsection{Checking the response}
-The verifier makes the final acceptance decision when the response arrives. The verifier requires authenticated inputs and $T_V\le T_R\le T_V+\tau$, confirms that the selected identity was offered, and checks for conflicts with protected history. The verifier reevaluates expiry and physical age with the clock margins, then checks credential and status evidence against $d_O$. Successful checks yield \texttt{VALID} for non-revocation or \texttt{REVOKED} for authenticated negative status. Malformed or failed evidence yields \texttt{REJECTED\_EVIDENCE}; compatibility and time failures retain the outcomes in Table~\ref{tab:outcomes}. The application records accepted encounter use to reject duplicates.
-
-
-
+\paragraph{Receipt.}
+The verifier authenticates the inputs, requires $T_V\le T_R\le T_V+\tau$, checks offered membership and observed conflicts, and enforces expiry and age with clock margins. It verifies the credential/status evidence against $d_O$, returning authenticated non-revocation or revocation, or the failure decisions in Section~\ref{sec:model}. The application consumes the encounter to prevent reuse, then applies its denial policy.

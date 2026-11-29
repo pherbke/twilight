@@ -4,6 +4,7 @@
 Conflict admission is an external Boolean gate, independently constructed below.
 This is differential testing, not a proof of Python refinement or cryptography.
 """
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -76,9 +77,12 @@ for now in (0,1,5,10,11):
 version=subprocess.check_output(['lean','--version'],cwd=HERE,text=True).strip()
 assert 'version 4.35.0,' in version
 logs=[]
-for name in ('Twilight.lean','ExactSelection.lean'):
+modules = ('Twilight.lean', 'ExactSelection.lean', 'DenialMemory.lean')
+named_theorems = 0
+for name in modules:
     text=(HERE/name).read_text()
     assert not re.search(r'\b(sorry|admit|axiom|unsafe)\b',text),name
+    named_theorems += len(re.findall(r'^theorem ', text, re.M))
     run=subprocess.run(['lean','-DwarningAsError=true',name],cwd=HERE,text=True,capture_output=True,check=True)
     for dep in re.findall(r'depends on axioms: \[([^]]*)\]',run.stdout):
         assert set(dep.split(', ')) <= {'propext','Classical.choice','Quot.sound'},dep
@@ -90,10 +94,76 @@ with tempfile.TemporaryDirectory(prefix='twilight-exact-') as tmp:
     run=subprocess.run(['lean','-DwarningAsError=true',str(p)],cwd=HERE,text=True,capture_output=True)
     if run.returncode:
         print(run.stdout);print(run.stderr);raise SystemExit(run.returncode)
+# Each order is an independent verifier run. The input is the recorded receipt
+# outcome. The expected output is the separately recorded service decision.
+denial_fixtures = {
+    'denial-memory-20261125': 'selected_epoch',
+    'ordinary-cache-20261125': 'selected',
+}
+status_tags = {'VALID': 'valid', 'REVOKED': 'revoked'}
+decision_tags = {'ALLOW': 'allow', 'DENY_REVOKED': 'denyRevoked',
+                 'DENY_REMEMBERED': 'denyRemembered', 'DEFER': 'defer'}
+indices = {'target': 94567, 'control': 94566}
+traces = {}
+for fixture, epoch_column in denial_fixtures.items():
+    with (ROOT/'evaluation'/fixture/'recorded/decisions.csv').open() as stream:
+        for row in csv.DictReader(stream):
+            if row['policy'] != 'credential_denial':
+                continue
+            status = row['status']
+            if status == 'UNKNOWN_STALE':
+                observation = '.unverified'
+            else:
+                index = indices[row['credential']]
+                epoch = int(row[epoch_column])
+                observation = f'.{status_tags[status]} ⟨1, {index}⟩ {epoch}'
+            trace = traces.setdefault((fixture, row.get('order')), [])
+            trace.append((observation, decision_tags[row['service']]))
+assert sorted(map(len, traces.values())) == [10, 16, 16]
+
+denial_examples = []
+for number, trace in enumerate(traces.values()):
+    denial_examples.extend([f'namespace Trace{number}', 'def state0 : Memory := []'])
+    for step, (observation, decision) in enumerate(trace):
+        denial_examples.extend([
+            f'def obs{step} : Observation := {observation}',
+            f'example : decideAccess state{step} obs{step} = .{decision} := by decide',
+            f'def state{step+1} := remember state{step} obs{step}',
+        ])
+    denial_examples.append(f'end Trace{number}')
+with tempfile.TemporaryDirectory(prefix='twilight-denial-') as tmp:
+    path = Path(tmp)/'DenialExamples.lean'
+    path.write_text((HERE/'DenialMemory.lean').read_text() + '\nopen TwilightDenial\n'
+                    + '\n'.join(denial_examples) + '\n')
+    subprocess.run(['lean', '-DwarningAsError=true', str(path)], cwd=HERE, check=True,
+                   stdout=subprocess.DEVNULL)
+
 build=subprocess.run(['lake','build'],cwd=HERE,text=True,capture_output=True,check=True)
 (HERE/'lake-build.log').write_text(build.stdout+build.stderr)
 (HERE/'axiom-audit.log').write_text(''.join(logs))
-files=['formal/lean/Twilight.lean','formal/lean/ExactSelection.lean','formal/lean/check_exact.py','formal/lean/lean-toolchain','formal/lean/lakefile.toml','src/twilight/agreement.py','src/twilight/model.py']
-report=dict(lean_version=version,named_theorems=24,main_theorems=16,admitted_proofs=0,custom_axioms=0,allowed_foundational_axioms=['propext','Classical.choice','Quot.sound'],python_selector_cases=sum(counts.values()),python_outcomes=dict(counts),receipt_guard_cases=receipt_cases,generated_examples_sha256=hashlib.sha256('\n'.join(examples).encode()).hexdigest(),source_hashes={f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files},scope='Lean executable list selector and receipt guard. Conflict/authentication admission is external. Concrete Python comparisons are not a refinement proof. Proof adapter soundness, canonical metadata binding, clocks, replay state, cache persistence and cryptography remain external.')
+files = ['formal/lean/' + name for name in modules]
+files.extend('evaluation/' + name + '/recorded/decisions.csv' for name in denial_fixtures)
+files.extend(['formal/lean/check_exact.py', 'formal/lean/lean-toolchain',
+              'formal/lean/lakefile.toml', 'src/twilight/agreement.py', 'src/twilight/model.py'])
+audited = re.compile(r"^'[^']+' (?:depends on axioms|does not depend on any axioms)", re.M)
+report = dict(
+    lean_version=version,
+    named_theorems=named_theorems,
+    main_theorems=sum(len(audited.findall(log)) for log in logs),
+    denial_service_decisions=sum(map(len, traces.values())),
+    admitted_proofs=0,
+    custom_axioms=0,
+    allowed_foundational_axioms=['propext', 'Classical.choice', 'Quot.sound'],
+    python_selector_cases=sum(counts.values()),
+    python_outcomes=dict(counts),
+    receipt_guard_cases=receipt_cases,
+    generated_examples_sha256=hashlib.sha256('\n'.join(examples).encode()).hexdigest(),
+    source_hashes={f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in files},
+    scope=('Lean executable list selector, receipt guard and permanent per-assignment denial '
+           'over finite encounter traces. Conflict/authentication admission is external. '
+           'Concrete Python comparisons are not a refinement proof. Proof adapter soundness, '
+           'canonical metadata binding, clocks, replay state, cache persistence and '
+           'cryptography remain external.'),
+)
 (HERE/'exact-validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

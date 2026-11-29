@@ -1,0 +1,17 @@
+{
+  "python": "3.12.4",
+  "cryptography": "43.0.3",
+  "rows": 96,
+  "sha256": {
+    "evaluation/ordinary-cache-20261125/experiment.py": "c208bc6d0149988d88aae9df6b9f2465e14041198ba3cda90eddb68336b7c439",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  },
+  "decisions_sha256": "95183f6e97a876c651a5491eb76bb6236fea55b6655ed9f1ad86ee589a327f37"
+}

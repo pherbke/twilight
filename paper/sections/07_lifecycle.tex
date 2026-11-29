@@ -1,0 +1,18 @@
+\subsection{Revocation During Disconnection}\label{sec:memory}
+Two credentials shared a registry. The issuer revoked the target at hour one. The holder updated then and the verifier at hour 1.5. We signed the W3C example bits~\cite{w3c-bsl} and applied a two-hour age limit. With complete lists, reversing presentation order preserved both decisions. All evidence was stale at hour four. After reconnection, epochs 24 and 25 evicted the oldest entries. The target remained denied and the control retained access.
+
+With the newer witnesses withheld, fixed and portable Twilight and native AnonCreds 0.2.3 exact-time and interval requests initially admitted the target. Only portable admission detected revocation at hour one. Both Twilight profiles detected it at hour 1.5. AnonCreds lacked a positive proof, which alone cannot establish revocation. At hour two, the interval request and both Twilight profiles without denial memory accepted earlier evidence. The exact-time request deferred.
+
+For Table~\ref{tab:denial-memory} we used fresh offers and two signed indices under one holder key. The verifier retained the checkpoint metadata. The registry minimum excluded epoch zero. Per-credential denial admitted that epoch and checked the authenticated issuer/index.
+
+\paragraph{Reference-wallet presentations.}
+An adapted European Commission reference wallet on an iPhone 13 Pro (iOS 27.2.1) used fresh synthetic SD-JWTs, distinct device keys and scripted consent for \texttt{lab\_label}. In two paired-USB runs the Mac retained the newer signed list in SQLite. Both policies checked the presented list. Consulting the retained newer list would have denied the target and admitted the control in both runs, one with a reader restart.
+
+In a third USB run the Mac authenticated the newer list in memory and logged only the presentation token and a list commitment. Before issuing the second offer, a fresh process found the target's denial, no denial for the control and no newer list in the log or verifier files. Both later offers committed to this signed state check. With older evidence, the stateless policy admitted both credentials. Twilight denied the target and admitted the control. After the third receipt we recovered an encrypted audit copy from the phone and reverified all three signatures binding the holder to the offers.
+
+\input{results/wifi}
+\paragraph{Local Wi-Fi timing.}
+We repeated the three presentations in 20 fresh sequences on one phone with scripted consent. The Mac used a Wi-Fi-bound socket and timed each signed offer from transmission to the verified SQLite commit. Median times in ms (quartiles, $n=20$ per step) were \wifiRevoked{} for the first denial, \wifiOlder{} for the returning target and \wifiControl{} for the control. All 60 decisions matched the third USB run. We reverified all 60 holder signatures and 58 issuer list signatures. For the other two, the signed record of the live list check survived.
+
+\paragraph{macOS retrieval.}
+Wallet kit 60c46fc3 creates a Statium fetcher per check~\cite{eudi-wallet-kit,statium}. On macOS with Statium 0.6.0, two indices shared one URL and a one-hour cache allowance. Over both presentation orders, all 24 fresh-session online reads reached the local origin and all eight offline reads failed. Updates marked only the target revoked. One reused session served four reads per request in each run.

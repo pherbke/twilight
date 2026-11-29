@@ -1,44 +1,24 @@
-\documentclass[sigconf,anonymous]{acmart}
-
+\documentclass[runningheads]{llncs}
 \input{sections/00_macros.tex}
-
-\setcopyright{none}
-\settopmatter{printacmref=true,printfolios=false}
-\copyrightyear{2027}
-\acmYear{2027}
-\acmConference[SAC '27]{The 42nd ACM/SIGAPP Symposium on Applied Computing}{April 5--9, 2027}{Gwangju, South Korea}
-\acmDOI{}
-\acmISBN{}
-
-\title{Twilight: Finding the Right Checkpoint for Offline Credential Verification}
-
-\input{sections/00_abstract.tex}
-
-\begin{CCSXML}
-<ccs2012>
- <concept><concept_id>10003033.10003068.10003073</concept_id><concept_desc>Networks~Peer-to-peer networks</concept_desc><concept_significance>300</concept_significance></concept>
- <concept><concept_id>10002978.10003014.10003015</concept_id><concept_desc>Security and privacy~Authentication</concept_desc><concept_significance>500</concept_significance></concept>
-</ccs2012>
-\end{CCSXML}
-\ccsdesc[500]{Security and privacy~Authentication}
-\ccsdesc[300]{Networks~Peer-to-peer networks}
-\keywords{distributed systems, offline credential verification, evidence retention, bounded freshness, dependability}
-
 \begin{document}
+\title{Twilight: Remembering Revocation\\in Offline Wallet Verification}
+\titlerunning{Remembering Revocation in Offline Wallet Verification}
+\input{sections/00_authors.tex}
 \maketitle
-
+\input{sections/00_abstract.tex}
 \input{sections/01_introduction.tex}
 \input{sections/02_background_related_work.tex}
 \input{sections/03_model_requirements.tex}
 \input{sections/04_protocol.tex}
+\input{sections/08_integration.tex}
 \input{sections/05_safety_analysis.tex}
 \input{sections/06_implementation.tex}
 \input{sections/07_evaluation.tex}
-\input{sections/08_integration.tex}
 \input{sections/09_limitations.tex}
-\input{sections/10_ethics.tex}
 \input{sections/11_conclusion.tex}
 
-\bibliographystyle{ACM-Reference-Format}
+\input{sections/10_ethics.tex}
+
+\bibliographystyle{splncs04}
 \bibliography{references}
 \end{document}

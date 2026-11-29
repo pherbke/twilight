@@ -1,28 +1,24 @@
-\section{System Model and Requirements}
-What must prepared devices retain and trust? The main profile's fixed-admission policy permits only checkpoint identities installed before disconnection. An operator approves the set while connected; the verifier enforces it during the encounter. Issuer authentication establishes origin, not permission under this policy. Fixed admission prevents an encounter from expanding that set; it supplies no demonstrated security benefit over portable approval. Section~\ref{sec:portable} permits new admissions, and deployment demand for a frozen set remains unevaluated.
+\section{System Model and Requirements}\label{sec:model}
+Issuer $I$ signs status updates. Holder $H$ keeps evidence. Under fixed admission the service preapproves the checkpoints verifier $V$ may use offline. The Carried policy widens that set by admitting fresh issuer-signed state from the holder under the same age limit.
 
-\subsection{Issuer-scoped checkpoints}
-Issuer $I$ publishes status checkpoints; optional preparation services distribute them. Holder $H$ retains checkpoints and credential-specific witnesses. Verifier $V$ sets admission and freshness policy and performs final validation. Their offline encounter contacts neither the issuer nor preparation services. Each negotiation concerns one status authority, which publishes signed checkpoints of the form
+\paragraph{Checkpoints and evidence.}
+Each negotiation concerns one status authority publishing
 \[
-B_e=(I,e,R_e,t_e,x_e,h_{e-1}),\qquad C_e=(B_e,\sigma_e),
+ B_e=(I,e,R_e,t_e,x_e,h_{e-1}),\quad C_e=(B_e,\sigma_e),\quad
+ h_e=\mathsf{H}(\operatorname{encode}(B_e)).
 \]
-where $e$ is an ordered publication epoch, $R_e$ is the adapter's status-state commitment, $t_e,x_e$ are issuance and expiry, and $\sigma_e$ authenticates canonical body $B_e$. For collision-resistant hash $\mathsf{H}$, define $h_e=\mathsf{H}(\operatorname{encode}(B_e))$ and $id(C_e)=(I,e,h_e)$. The digest binds the commitment and metadata; it excludes itself and the signature. The predecessor digest $h_{e-1}$ links consecutive bodies. Encoding fixes the issuer/status scope and adapter version. In the signed-list profile, $R_e$ is the encoded list itself; a Merkle adapter instead supplies a Merkle root.
+Epoch $e$ orders publications; $R_e$ commits to status; $t_e,x_e$ give issuance and expiry; $\sigma_e$ authenticates the canonical body. The predecessor digest links consecutive bodies. Identity $id(C_e)=(I,e,h_e)$ distinguishes different bodies at the same epoch. Encoding fixes status scope and adapter version. In the list profile $R_e$ contains the encoded list; a Merkle adapter would use a root.
 
-The holder and verifier retain checkpoint windows $W_H$ and $W_V$ of depth $k$. Admission permits a specific identity; readiness means the holder has its credential-specific witness material for a supported adapter. Let $S_V\subseteq\{id(C):C\in W_V\}$ contain admitted identities and $E_H$ contain checkpoints with ready evidence. Selection requires $C_e\in W_H$, $id(C_e)\in S_V$, $C_e\in E_H$, and passing holder-local time checks. Retention alone establishes neither readiness nor receipt-time acceptance.
+Holder and verifier retain windows $W_H,W_V$ of depth $k$. Fixed admission offers $S_V\subseteq\{id(C):C\in W_V\}$. Usable holder evidence defines $E_H$. Selection requires $C\in W_H\cap E_H$, $id(C)\in S_V$ and passing holder-local time checks. Each device preserves its highest observed epoch, the \emph{\mbox{high-water mark}}, across eviction. Offering a retained older checkpoint does not lower that mark. A credential-specific denial is separate state.
 
-Each device separately protects its highest observed epoch, the \emph{high-water mark}. Historical selection does not lower that mark. Checkpoint overlap establishes compatibility, not freshness or trust.
+Figure~\ref{fig:windows} shows why the holder selects $C_{10}$ although both devices also retain $C_{11}$.
+\input{figures/fig_checkpoint_selection.tex}
 
-The verifier evaluates freshness when evidence arrives at time $T_R$. Let $\epsilon$ bound verifier-clock error and $\rho$ bound error in the signed issuance time. For a physical-age budget $\Delta$, acceptance requires $T_R-t_e+\epsilon+\rho\le\Delta$, as well as authentication, authorization, and conservative validity checks. Download time does not replace issuance time. Availability and completion studies use zero clock error.
+\paragraph{Age and trust.}
+At verifier receipt time $T_R$, physical-age budget $\Delta$ requires
+$T_R-t_e+\epsilon+\rho\le\Delta$, where $\epsilon$ bounds verifier-clock error and $\rho$ bounds signed issuance-time error. The verifier also checks expiry. Downloading an older checkpoint leaves its issuance time unchanged. The simulations used zero clock error.
 
-\subsection{Adversary and trust assumptions}
-The adversary can control a preparation relay or storage service and observe, delay, replay, reorder, or suppress checkpoints. Either encounter peer can be malicious. An issuer can equivocate by signing different checkpoint bodies for the same epoch. Our arguments assume unforgeable checkpoint authentication, sound credential and status proofs, unpredictable verifier challenges, protected local high-water marks, and bounded verifier and issuer-clock errors. Freshness additionally requires truthful issuance timestamps within those bounds; a signature alone does not establish timestamp accuracy. Each proof adapter additionally depends on its own setup, witness-update procedure, and privacy assumptions.
+A malicious relay or peer can observe, delay, replay, reorder or suppress evidence; an issuer can sign conflicting bodies. We assume unforgeable authentication, collision-resistant hashing, sound credential/status proofs, unpredictable challenges, protected local state and truthful timestamps within the clock bounds. Adapter setup and witness availability are additional premises. Unseen forks and changes after the available evidence remain unknowable offline. Twilight establishes \emph{bounded historical status}, not current issuer state. Denial-memory experiments assume permanent revocation and stable issuer/index assignments.
 
-An offline device cannot learn of a revocation that occurred after its available evidence was issued. Twilight establishes \emph{bounded historical status}: a conclusion about a named checkpoint whose age meets policy, not a claim about current issuer state. If no shared checkpoint meets policy, the result remains unknown. Network partitions constrain access to current distributed state \cite{gilbert2002}; selecting a historical checkpoint does not remove that constraint. An issuer fork likewise remains undetected if the devices have observed only one branch. Global fork discovery requires additional evidence, such as transparency gossip or ledger finality.
-
-\subsection{Requirements and outcomes}
-The protocol must select an exact issuer, epoch, and checkpoint digest; enforce the verifier's maximum age; and bind the selected checkpoint to the complete offer. The verifier must reject incompatible evidence and detect rollback or forks when protected local history exposes them. The requirements are independent of the preparation transport, while credential privacy depends on the selected adapter. Table~\ref{tab:outcomes} defines the resulting decisions. A failed proof makes a presentation unacceptable, but does not establish that its credential was revoked.
-
-\input{tables/tab_outcomes.tex}
-
-
-
+\paragraph{Decisions.}
+The protocol binds an exact checkpoint to the complete offer, checks age at receipt and rejects incompatible evidence. \texttt{VALID} denotes authenticated non-revocation at that checkpoint; service policy decides access. \texttt{REVOKED} requires authenticated negative status. Failed evidence is rejected without inferring revocation. Missing overlap, stale state or missing witnesses cause deferral or denial. Expired offers require restart; observed forks or rollback require denial and audit. Resource exhaustion causes deferral. None of these failures establishes a credential's current status.

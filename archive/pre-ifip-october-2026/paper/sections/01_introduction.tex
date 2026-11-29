@@ -1,0 +1,28 @@
+\section{Introduction}
+\label{sec:intro}
+
+Which credential-status evidence can a holder and verifier use when both are offline and have synchronized at different times? Digital identity wallets allow users to present verifiable credentials when accessing services~\cite{w3c-vcdm,10891701}. An issuer's signature authenticates a credential but does not establish whether it has been revoked. Online status checks require connectivity and can reveal credential-use information~\cite{rfc6960,w3c-bsl}. Offline verification relies on previously obtained status evidence whose age the verifier accepts~\cite{abraham2020}.
+
+An authenticated status snapshot is a \emph{checkpoint}, identified by its issuer, publication epoch, and body digest. In a hypothetical offline hotel check-in, the guest's wallet has reached $C_{11}$ and the terminal $C_{13}$. Requiring their latest checkpoints to match blocks verification even if both retain $C_{10}$ within the terminal's age bound.
+
+Shared history alone is insufficient. The verifier must admit the exact checkpoint, and the holder must have usable credential-specific evidence, called a \emph{status witness}. In Figure~\ref{fig:windows}, shared checkpoints $C_{10}$ and $C_{11}$ both pass the holder's time checks, but only $C_{10}$ has a usable witness. The verifier must still check freshness and evidence at receipt.
+
+\input{figures/fig_checkpoint_selection.tex}
+
+Twilight combines exact checkpoint agreement, witness-aware selection, and receipt-time validation. The verifier offers the identities it admits; the holder proposes the newest offered checkpoint that passes its time checks and has a usable witness. The verifier checks the identity, freshness at receipt, and evidence binding to the credential and current request. Under the stated authentication and clock assumptions, acceptance establishes status at the selected checkpoint, not current issuer state.
+
+The main profile studies a policy choice: an operator fixes permitted checkpoint identities before disconnection, and the encounter cannot add identities. We call this \emph{fixed admission}. Under that policy, how much compatibility can retained checkpoints and witnesses recover without increasing permitted evidence age? The hotel example illustrates mismatch; it does not establish a need for checkpoint-specific approval. If issuer authentication and freshness suffice, holder-carried signed state can avoid this restriction~\cite{w3c-bsl,more2022}. Fixed admission's deployment value remains unvalidated.
+
+Twilight therefore studies the compatibility cost and retention trade-offs of fixed admission. It builds on verifier-local revocation~\cite{10.1145/2994620.2994625}, prepared attestations~\cite{abraham2020}, and historical non-revocation evidence~\cite{anoncreds}. Its central contribution is the joint analysis of checkpoint retention, witness availability, and freshness; its protocol composes established mechanisms rather than introducing a revocation primitive.
+
+We ask three research questions.
+\textbf{RQ1: Agreement.} How can independently synchronized devices select an exact checkpoint with usable evidence and enforce freshness at receipt?
+\textbf{RQ2: Retention.} How do synchronization delays, checkpoint retention, and witness retention affect selection?
+\textbf{RQ3: Cost.} What offer sizes and local processing costs arise in the evaluated non-private profile?
+
+A paired comparison uses 100,000 trials per synthetic lag model. With 24 hourly checkpoints per device, a 24-hour age bound, six hours offline, six-hour mean lag, and witnesses for every checkpoint, historical selection raises modeled readiness from 49.4--55.7\% to 89.4--97.0\% over offering only the verifier's latest checkpoint. Readiness denotes an eligible checkpoint with usable evidence, not completed verification. Separately, 6,434 of 9,000 controlled non-private encounters with synthetic non-revoked credentials passed authentication and all verifier checks. A 24-checkpoint offer occupies 2,701 bytes before authentication and transport overhead. Private proofs, mobile performance, and network recovery remain unevaluated.
+
+Twilight makes three contributions.
+\textbf{C1: Joint retention analysis.} We characterize checkpoint and witness retention under freshness constraints, including when additional retention stops helping under independent exponential synchronization lags.
+\textbf{C2: Protocol composition.} We combine exact admission, witness-aware selection, and receipt-time acceptance, supported by conditional safety arguments and Lean-checked typed guards.
+\textbf{C3: Reproducible non-private evaluation.} We distinguish modeled selection probabilities, executed authenticated encounters, and local processing costs under explicit experimental assumptions.

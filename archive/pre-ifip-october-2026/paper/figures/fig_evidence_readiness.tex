@@ -1,0 +1,35 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth,
+  height=4.5cm,
+  ymin=0,ymax=100,
+  symbolic x coords={1,4,24},
+  enlarge x limits=0.35,
+  xtick=data,
+  xlabel={Retained evidence versions $m$},
+  ylabel={Trials (\%)},
+  ymajorgrids,
+  grid style={black!12},
+  tick label style={font=\small},
+  label style={font=\small},
+  legend columns=3,
+  legend style={font=\footnotesize,draw=none,fill=none,
+    at={(0.5,-0.31)},anchor=north}]
+\addplot[draw=twblue,fill=twblue!25,ybar,ybar legend,bar width=12pt,bar shift=-7pt,
+ error bars/.cd,y dir=both,y explicit,error bar style={draw=twblue,line width=.7pt},error mark options={draw=twblue}]
+ coordinates {\twReadyIntervals};
+\addplot[draw=twgreen,fill=twgreen!70,ybar,ybar legend,bar width=12pt,bar shift=7pt,
+ error bars/.cd,y dir=both,y explicit,error bar style={draw=twgreen,line width=.7pt},error mark options={draw=twgreen}]
+ coordinates {\twCompletedIntervals};
+\addplot[twgray,dashed,thick,no marks] coordinates {\twRootCoordinates};
+\legend{Readiness,Completion,Fresh overlap}
+\node[anchor=west,font=\footnotesize,text=twgray,fill=white,inner sep=1pt]
+ at (rel axis cs:.03,.94) {Fresh overlap: \twOverlapPercent\%};
+\end{axis}
+\end{tikzpicture}
+\caption{Modeled readiness (100,000 trials) and executed non-private completion (1,000 encounters) per witness depth $m$. Exponential lags, 6 h offline, 6 h mean lag, 24 h age bound, 24 retained checkpoints. Error bars: Wilson 95\% intervals.}
+\Description{Paired bars compare modeled evidence-ready selection of 49.4, 67.4 and 90.5 percent with separately executed non-private completion of 48.9, 65.0 and 90.2 percent at evidence depths 1, 4 and 24. Bars carry pointwise Wilson 95 percent intervals, using 100,000 model trials and 1,000 executed encounters per point respectively. A dashed reference line marks fresh checkpoint overlap at 90.5 percent. Evidence retention, not checkpoint overlap, limits the lower-depth cases. Colors, light and dark fills and bar positions distinguish the series.}
+\label{fig:evidence-readiness}
+\end{figure}

@@ -1,20 +1,2 @@
-\section{Integration and Deployment}
-An OpenID for Verifiable Presentations (OpenID4VP) request could carry an authenticated offer \cite{openid4vp}. One presentation must bind credential possession, status assignment, checkpoint, and offer. Signed lists use the assigned index; accumulators use a witness for the selected commitment. Short-lived assertions authenticate holder-specific status \cite{statusattestations}. Evidence need not survive a commitment change; carrying revocation forward requires trustworthy transitions, and suspension need not be monotonic.
-
-\paragraph{Portable admission extension.}
-\label{sec:portable}
-When portable approval meets the operator's policy, an optional prototype fixes an operator key and purpose policy instead of checkpoint identities. With every checkpoint approved and tokens available, cache intersection is unnecessary.
-
-One extra pre-offer message carries issuer-signed checkpoints and operator approvals binding exact identities and policy. Bounded signature, scope and expiry checks precede the ordinary offer; its context binds the policy and approval expiry caps response lifetime. Receipt verification is unchanged. The extension composes established approval \cite{cosi2016}.
-
-Sixteen extension tests pass; a separate artifact-only synthetic study varies approval spacing and evidence depth. Approval latency, transport, persistent history and private proofs remain unevaluated; existing Lean proofs and timings exclude this admission step.
-
-\subsection{Choosing policy and composing credentials}
-Choose $\Delta$ from the consequences of accepting recent revocations, then choose $k$ and evidence retention from preparation patterns and a compatibility target. The choice separates tolerated evidence age from retention cost. Cap offered identities and processing work.
-
-For multiple issuers, run selection independently and require \texttt{VALID} for every required credential. Unknown outcomes remain unknown. One outer presentation must bind all issuer-specific digests to the same nonce and context. With fixed-size identities and expected constant-time hash lookup, offer size and selection work are $O(\sum_i k_i)$.
-
-\subsection{Recovery boundary}
-Intermittent recovery requires connectivity, permission to wait, and renewed time checks. The artifact's erasure-coded recovery design is unevaluated; coding neither authenticates fragments nor hides requests. Private profiles must defer on proof or resource failure.
-
-
+\paragraph{Portable admission.}\label{sec:portable}
+An operator can sign a checkpoint approval with a purpose and expiry. The verifier checks the holder-carried approval before offering the identity. An offline verifier cannot learn of a later withdrawal from the signed approval alone. In this prototype, portable approval matches Carried's readiness when every eligible state has a valid approval available. Sixteen tests exercised approval handling. The proofs and timings cover the subsequent offer and receipt checks.

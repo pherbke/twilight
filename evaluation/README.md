@@ -9,11 +9,11 @@ From the artifact root:
 ```sh
 python3 scripts/verify_evidence.py
 python3 scripts/verify_evidence.py --reproduce
-python3 evaluation/benchmark_core.py
+python3 evaluation/benchmark_witness_core.py
 python3 evaluation/benchmark_bitstring.py
 ```
 
-The verification script checks recorded hashes and study invariants. Full simulation reproduction uses a temporary output and compares exact bytes. Standalone simulation and benchmark repeats write under `evaluation/reruns/` by default; `--output PATH` chooses another location. Do not overwrite recorded evidence accidentally. Timing repeats vary by hardware, dependencies, scheduling and load.
+The verification script checks recorded hashes and study invariants. The optional `--reproduce` step regenerates the 324-cell availability grid in a temporary directory and compares exact bytes. Standalone simulation and benchmark repeats write under `evaluation/reruns/` by default; `--output PATH` chooses another location. Do not overwrite recorded evidence accidentally. Timing repeats vary by hardware, dependencies, scheduling and load.
 
 The artifact is Python 3.11+; the frozen local rerun used Python 3.12.4, cryptography 43.0.3, arm64, macOS 26.6.2. `EVIDENCE_MANIFEST.json` binds source and evidence files. The paper's figures/tables and stated values must remain consistent with these CSVs.
 
@@ -37,13 +37,13 @@ The comparison tests enforce the expected nesting latest-only <= designated <= T
 
 ## Readiness-aware kernel revision (supersedes prior executable/timing counts)
 
-The kernel now checks local evidence readiness after conflict, overlap and freshness checks. The readiness revision supplied 53 of the current 72 tests, including 588 model/kernel boundary cases. Original result CSVs remain unchanged; current paper timings come from `witness-core-benchmark-results.csv` and `witness-bitstring-benchmark-results.csv`. The core benchmark includes an all-ready identity-set lookup callback, excluding witness reconstruction and storage IO. `WITNESS_MEASUREMENT_ENVIRONMENT.json` records exact current source hashes. Run `benchmark_witness_core.py` and `benchmark_bitstring.py` to reproduce measurements into separate files.
+The kernel now checks local evidence readiness after conflict, overlap and freshness checks. The October readiness revision had 53 tests. The separate consecutive-history checker compares 588 cases against the Python history model. Original result CSVs remain unchanged; current paper timings come from `witness-core-benchmark-results.csv` and `witness-bitstring-benchmark-results.csv`. The core benchmark includes an all-ready identity-set lookup callback, excluding witness reconstruction and storage IO. `WITNESS_MEASUREMENT_ENVIRONMENT.json` records exact current source hashes. Run `benchmark_witness_core.py` and `benchmark_bitstring.py` to reproduce measurements into separate files.
 
 `witness-conditional.csv` derives overall and conditional readiness from the original nine retention rows. Denominators are respectively all encounters and fresh shared-root encounters. These are modeled selection opportunities, not accepted private proofs. `summarize_witness_retention.py` regenerates this table without random draws. The original 32.4M-trial data and historical fixture remain unchanged.
 
 ## Finalization additions (supersedes earlier test-count summaries)
 
-The suite now contains 72 Python tests. The original 53 tests, raw CSVs, core code and timings remain unchanged. New modules implement compatibility diagnostics and a separate authenticated non-private profile.
+The October finalization suite contained 72 Python tests. The IFIP revision has 80 core and analysis tests and 16 separate portable-admission tests. The original 53 tests, raw CSVs, core code and timings remain unchanged. New modules implement compatibility diagnostics and a separate authenticated non-private profile.
 
 - `analytical_availability.py` / `analytical-results.csv`: exact independent-exponential formulas, enumeration and nine 100k-draw Monte Carlo configurations.
 - `coverage_cases.py` / `coverage-cases.json`: directional ratios and stale/missing-evidence counterexamples.
@@ -55,6 +55,6 @@ Run `python3 scripts/verify_finalization.py` after the original evidence verifie
 
 ## Formal verification and final reproduction
 
-Lean 4.35.0 checks 16 main theorems across the consecutive-history and arbitrary-list modules. `formal/lean/check.py` retains 588 availability-model examples; `check_exact.py` adds 578 comparisons against the actual Python selector and 100 receipt checks. Cryptography and Python refinement remain outside the proofs. Build and axiom logs are packaged.
+Lean 4.35.0 checks 19 main theorems across the consecutive-history, arbitrary-list and denial-memory modules. `formal/lean/check.py` retains 588 availability-model examples; `check_exact.py` adds 578 comparisons against the actual Python selector and 100 receipt checks. It also checks 42 recorded per-credential service decisions against the executable denial model. Cryptography and Python refinement remain outside the proofs. Build and axiom logs are packaged.
 
 For a fresh executed-completion run, copy the source and evaluation scripts into a separate artifact root before running `completed_verification.py`, because it writes timing and environment files. Compare `completion-results.csv` with the recorded outcome file; timings are expected to vary and must remain separately labeled. Finalization uses a separate replay folder and preserves every recorded CSV.

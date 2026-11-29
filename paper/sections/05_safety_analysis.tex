@@ -1,43 +1,18 @@
-\section{Safety Analysis}
-The six informal arguments address RQ1 under Section~3's assumptions and Section~4's acceptance checks. The separate Lean results below cover typed selection and receipt guards.
+\section{Safety Analysis}\label{sec:safety}
+Together, the offer and the authenticated response bind the selected issuer, epoch and digest to the encounter. Substitution requires a collision, forgery or adapter-binding failure. Consumed sessions reject duplicates. The \mbox{high-water mark} rejects incoming rollback. Conflicting retained digests reveal an observed fork. Detecting other forks requires evidence from outside the encounter, such as gossip between observers~\cite{rfc9162}.
 
-\textbf{Proposition 1 (exact-checkpoint acceptance).} If an honest verifier returns \texttt{VALID}, it has checked credential-bound status evidence against the exact offered identity and its authenticated status commitment under the receipt-time policy.
-
-\emph{Argument.} The verifier checks membership $id(C_e)\in S_V$ and verifies evidence bound to $d_O$. Substituting a checkpoint or changing an offer field changes that digest. Acceptance of substituted evidence would require a hash collision, forged authentication, or unsound credential/status binding. Acceptance establishes selected-state evidence; it does not attest the holder's witness inventory.
-
-\textbf{Proposition 2 (receipt-time age bound).} With issuer-clock error bounded by $\rho$ and verifier-clock error bounded by $\epsilon$, an accepted checkpoint has physical age at receipt no greater than $\Delta$.
-
-\emph{Argument.} Physical receipt time is at most $T_R+\epsilon$, and physical issuance time is at least $t_e-\rho$. Thus physical age is at most $T_R+\epsilon-t_e+\rho\le\Delta$, by the acceptance check. Binding evidence to the complete offer prevents a peer or intermediary from substituting a larger $\Delta$ or a longer lifetime $\tau$.
-
-\textbf{Proposition 3 (cross-offer replay and downgrade resistance).} Evidence accepted for one offer cannot be reused under a fresh offer or altered suite, context, lifetime, or acceptable window without violating the binding assumptions.
-
-\emph{Argument.} The canonical offer includes the fresh challenge $n_V$ and all policy and capability fields. A different challenge, removed suite, or changed context produces a different $d_O$. The receipt deadline additionally limits how long evidence for an unchanged offer remains acceptable. Handling duplicate responses within one offer remains an application responsibility.
-
-\textbf{Proposition 4 (local rollback and fork detection).} A device with protected high-water mark $(e_{\max},h_{\max})$ rejects newly received preparation state below $e_{\max}$ and detects a different digest for an issuer/epoch pair retained in its observed history.
-
-\emph{Argument.} The stored mark exposes regression, while recorded digests and predecessor links expose conflicting observations. Detection depends on local evidence. Deleting protected state defeats rollback detection, and separated branches remain undetected until their evidence meets. Transparency gossip or ledger finality can strengthen fork discovery during preparation \cite{rfc9162}; neither follows from local checkpoint selection.
-
-\textbf{Proposition 5 (offline recency limit).} Devices with no information beyond $C_e$ cannot distinguish a history with no subsequent revocation from one in which revocation occurs after $C_e$.
-
-\emph{Argument.} Both histories produce the same available evidence and encounter messages. The devices have no basis for a different decision. A successful result must identify the checkpoint and applicable age policy, rather than assert current validity.
-
-\textbf{Proposition 6 (completion).} Honest peers authenticate compatible inputs, the offer passes holder-local time checks, and the eligible set is nonempty. Assume an unused encounter, a credential valid at receipt, and a correct common adapter. If the selected checkpoint passes receipt checks, evidence construction and delivery succeed, and resource limits permit processing, the verifier returns the authenticated status result.
-
-\emph{Argument.} Selection returns an eligible member; adapter correctness supplies credential-bound status evidence, and the remaining premises allow receipt validation to complete. Shared fresh evidence alone is insufficient: clock skew can prevent selection, delay can invalidate evidence, and exhausted capacity can defer processing. The executed fixture supplies these premises; no delivery or unconditional liveness guarantee follows.
-
-\input{results/security_cases.tex}
-\textbf{Game and negative checks.} Given signed inputs, trusted keys and an honest policy, the adversary controls delivery and submits responses to fresh offers; winning means \texttt{VALID} without offered, fresh, credential-bound non-revocation evidence. Fixtures cover \twSecurityNegativeCases{} negative cases in \twSecurityNegativeClasses{} classes: credential binding, offer signatures, offer rebinding, admission, time/clock, capacity, credential expiry and duplicate use. Outcomes: \twSecurityRejected{} evidence rejections, \twSecurityNoCommon{} admission mismatch, \twSecurityStale{} freshness failures, \twSecurityExpired{} expired offers and \twSecurityDeferred{} capacity deferrals; no \texttt{VALID}. Controls return \texttt{VALID} and \texttt{REVOKED}. The artifact lists every input change and maps propositions to tests and uncovered scope. Finite fixtures give no security advantage bound; Propositions 1--3 remain conditional.
-
-Offers disclose admitted identities; responses disclose issuer, epoch, digest, suite, and timing. Private proofs cannot hide those fields. Compromised devices or keys, complete suppression, and unseen forks remain outside the guarantees.
-
-\textbf{Machine-checked typed guards.} We machine-check selection and receipt-time predicates over structured inputs in Lean 4.35.0. The executable selector filters arbitrary checkpoint lists by issuer, exact offered identity, holder-local freshness and evidence readiness, then selects the maximum $(e,t_e)$. For eligible set $E$, the checked results establish
+\paragraph{Machine-checked guards.}
+Lean 4.35.0 checks selection and receipt predicates over typed inputs. After successful admission and active-offer checks, the selector filters arbitrary lists by issuer, exact offered identity, holder-local freshness and witness readiness. For a nonempty eligible set $E$, it returns $C^\star\in E$ with
 \[
-\begin{gathered}
- E\ne\varnothing\;\Longrightarrow\;\mathit{select}(E)=C^\star\in E,\\
- \forall C\in E:\ (e(C),t(C))\le(e(C^\star),t(C^\star)).
-\end{gathered}
+\forall C\in E,\quad(e(C),t(C))\le(e(C^\star),t(C^\star)).
 \]
-Selection assumes an active offer and successful prior admission checks. Arbitrary witness gaps are permitted; an empty ready set returns no checkpoint. A separate executable receipt guard establishes offered-identity membership, the physical-age bound, and a successful evidence check on acceptance. Valid evidence follows conditionally from adapter soundness, which remains assumed.
+The selector returns no checkpoint when the eligible set is empty. At receipt the verifier checks offered membership, physical age and evidence. Evidence validity assumes adapter soundness. We compared the Python and Lean selectors on 578 cases and checked the Lean receipt predicate against an integer reference on 100 cases. Usman and Asplund document update-validation failures~\cite{usman2025updates}. Authentication, canonical binding, replay protection and Python refinement remain outside these proofs.
 
-The artifact contains 16 main theorems, including the earlier consecutive-window and clock results, with no admitted proofs or custom axioms. Cross-checks compare the list selector with Python on 578 concrete cases and check 100 receipt-guard cases. The tests do not establish Python refinement. Authentication, canonical metadata binding, conflict admission, replay state, cache persistence and cryptographic constraints remain outside the Lean proofs.
+\paragraph{Remembering a permanent revocation.}
+Let $a=(I,i)$ identify a stable assignment in one registry per issuer. The service adds $a$ to its local denial set only after an authenticated revocation. An unverified encounter leaves the set unchanged. Lean proves by induction over any finite sequence of encounters that the final set contains exactly the initial denials and the assignments observed revoked. Once the verifier records $a$, every later authenticated positive for $a$ receives a denial, even at an older admitted epoch. The same rule admits a valid control whose assignment has no recorded revocation. The proof assumes faithful authentication. Restoring the same denial-set membership after a restart preserves every decision on the same future observations. For per-credential denial the executable model matches 42 desktop decisions and all 69 decisions from the handset runs in Section~\ref{sec:memory}.
 
+\paragraph{Implemented checks and completion.}
+\input{results/security_cases.tex}
+Across \twSecurityNegativeCases{} deterministic negative cases in \twSecurityNegativeClasses{} classes, none returned \texttt{VALID}. Cases altered binding, signatures, admitted state, time or processing conditions, or repeated a consumed response. Two controls returned expected \texttt{VALID} and \texttt{REVOKED} decisions. The cases exercise the implemented guards.
+
+An eligible checkpoint can still fail verification at receipt. Completion requires a common sound adapter, delivery of the evidence, sufficient resources, an unused encounter and passing receipt-time checks. Clock skew can abort holder selection. Offers disclose admitted identities; responses disclose issuer, epoch, digest, suite and timing. Private proofs would not hide those public fields. The evaluated adapter also reveals the holder key and index.

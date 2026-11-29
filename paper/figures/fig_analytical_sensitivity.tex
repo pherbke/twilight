@@ -1,7 +1,8 @@
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_analytical_policies.pdf}
-\caption{Analytical policy sensitivity, not measured completion. Hourly publication, 6 h offline, 24 h age bound, 24 retained checkpoints; independent exponential lags and usable evidence at every checkpoint. $\dagger$Carried relaxes admission.}
-\Description{Readiness probability from zero to 100 percent versus mean synchronization lag from one to 24 hours. Designated, Twilight and the more permissive holder-carried policy use distinct dashed, solid and dash-dot lines. Exact analytical predictions, not measured completion or connectivity-trace validation.}
-\label{fig:analytical-sensitivity}
+\includegraphics[width=\linewidth]{figures/fig_ifip_analytical.pdf}
+\Description{Two panels show analytical readiness versus mean lag for three admission policies and versus witness depth for three mean lags. Witness gains saturate at depth 18.}
+\caption{Analytical sensitivity under independent exponential lags: hourly publication, 6 h offline, 24 h age bound, 24 checkpoints. (a) All retained checkpoints have witnesses; *Carried relaxes admission. (b) Readiness at witness depth $m$ for mean lag $s$. Predictions, not measured completion.}
+
+\label{fig:analytical-sensitivity}\label{fig:analytical-evidence}
 \end{figure}

@@ -1,0 +1,21 @@
+{
+  "macOS": "27.2.1",
+  "machine": "arm64",
+  "python": "3.12.4",
+  "cryptography": "43.0.3",
+  "order": "control-first",
+  "reads": 20,
+  "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)",
+  "source_sha256": {
+    "vendor/Extensions/Array+Extensions.swift": "1cee20990bd79f0bf67404f30e60ae06eef8cb10e5b02cc2656792b437420b73",
+    "vendor/Services/DNSResolver.swift": "4c63569b2a94034dcaea5e90bf9774aad6ddbebc1521bbff570551972691f9dd",
+    "vendor/Services/IPAddressValidator.swift": "86c2c2b22a910680ce945908536bfd944e682f02519c98356164445a7f9d876a",
+    "vendor/Services/NetworkingService.swift": "b13d6736cfa11c5832227ea6ed369a31d49f19f061071b7b75428a0380368397",
+    "vendor/Services/SSRFValidator.swift": "6d76542413cf8e86b9fdf011782438eff842bac65e8cd1c08d86d9972107c6fb",
+    "vendor/Status/ReadStatus.swift": "619f149dd7beab954632464e38533fa7beb064ea0192093645d7f3fa341c059e",
+    "vendor/Types/BitsPerStatus.swift": "35ff28e5b0a65610f8b059412d412f6bb299d28decf7220be1578f7f47cf979a",
+    "vendor/Types/Byte.swift": "ef62d0bfac6927c47693a16fb4a406fa2be17cf4be614eac877e6d24abd676a1",
+    "SessionReader.swift": "82b1a6b2a70e1b3599455b87ea91606542de0f4da18982a419e38f3003bd633e",
+    "run.py": "5be2bde9667bea81dce0343dc4c7a431c9b83fbd77a497214cbc91ca476f5339"
+  }
+}

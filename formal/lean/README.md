@@ -32,11 +32,23 @@ The receipt function executes authentication, time, identity and age guards befo
 
 `Twilight.lean` retains the earlier consecutive-history model: selection, retention monotonicity, stale-state exclusion, and two clock inequalities. `check.py` retains 588 concrete comparisons against the availability model. That model's closed-form selector is distinct from arbitrary-list selection.
 
-There are 24 named theorems across both modules: 16 main results and eight order/list helper lemmas. Each reported theorem compiles under the pinned toolchain. The stored axiom audit lists every main theorem.
+## Denial across encounters
+
+`DenialMemory.lean` models the service that runs after the receipt checks. Its inputs are authenticated positives and revocations with a stable issuer/index and checkpoint epoch, or an unverified encounter. The verifier retains one denial set across the trace. The model assumes permanent revocation and one registry per issuer.
+
+- `remembered_iff` characterises membership after any finite sequence by membership in the initial set or an authenticated revocation of that assignment in the sequence.
+- `no_reauthorization` denies any subsequent authenticated positive for a recorded assignment across arbitrary intervening encounters and checkpoint epochs.
+- `valid_control_allowed` permits an authenticated positive for an assignment absent from the initial set and never observed revoked in the sequence.
+
+`restored_decisions` proves that restoring the same denial-set membership preserves all later decisions for any finite continuation. The storage implementation must establish faithful restoration.
+
+The checker compares 42 service decisions across the recorded withheld-witness run and both orders of the complete-list control. These comparisons start at the receipt outcome. The model assumes the binding of that outcome to the assignment and the continuity of local denial state. Protected storage, recovery, reinstatement and unlinkable presentations are outside its scope.
+
+There are 28 named theorems across three modules, including 20 main results and eight order/list helper lemmas. Each reported theorem compiles under the pinned toolchain. The stored axiom audit lists every main theorem.
 
 ## Scope for Friday
 
-Verified: executable Lean list selection, conditional selection completion, and receipt guard safety; previous consecutive-window results remain available.
+Verified: executable Lean list selection, conditional selection completion, receipt guard safety, and per-assignment denial across encounters; previous consecutive-window results remain available.
 
 Not verified: Python refinement, signatures/hashes, canonical offer encoding, Groth16/PLONK constraints or security, proof-generation success, full encounter completion, replay/nonce state, rollback/cache transitions, protected persistence, network recovery, or actual clock accuracy. Successful selection alone does not guarantee completed verification. Cache invariants and directional-coverage formalization are future extensions.
 

@@ -1,0 +1,15 @@
+{
+  "python": "3.12.4",
+  "numpy": "2.3.0",
+  "inputs": {
+    "checkpoint_exposure.py": "04b0b93b90f54c4cc70472f70211ec307c0b5f36a4761f1a441d5c6ca531565b",
+    "simulate_availability.py": "099a3558f0552f68109139249c100301a75f0229c0ce3715b49705e3e0d76c84",
+    "availability-results.csv": "f5d84e10240b82ed0006455c61a6f8f17e7ab08b801a7df6bb92c8dcb58a76b3"
+  },
+  "outputs": {
+    "age-histograms.jsonl": "40459d26cff59dcc21ed129f0d2f698fc3bbce47de4ef29b4f81da3877398f1a",
+    "exposure_rows.tex": "5976a34d878522e8280331d281d1cd461da4210f272b330cbb51ad2214c2cd63",
+    "paired.csv": "271b10482c4e823b74f6189089336e7ad49ab99429c2a5fd2e8007f8e3bb1125",
+    "policy-age.csv": "fa6b1350125d06aefb754c20f7fb98e1dc9914d83db53ab041203cd2f41b8bc7"
+  }
+}

@@ -2,7 +2,7 @@
 
 The specified protocol requires issuer-authenticated checkpoints, an authenticated verifier offer, sound credential/status evidence, unpredictable challenges, protected high-water marks and bounded issuer/verifier clock errors. It admits only verifier-preapproved checkpoint identities. Holder-local time filtering can abort a valid encounter; conditional completion additionally requires those checks to pass and the selected checkpoint to remain acceptable at receipt.
 
-The fixed admission set is an external policy constraint, not a cryptographic consequence of independent approval. A different profile could verify portable admission receipts and expand its accepted set offline. This artifact does not implement or evaluate such imports, and the measured Carried baseline accepts issuer-authenticated state without that additional approval mechanism.
+The fixed admission set is an external policy constraint, not a cryptographic consequence of independent approval. The separate portable-admission prototype checks an operator signature, purpose and expiry before adding a holder-carried identity to the offer. The simulated Carried policy admits fresh issuer-authenticated state. Reproducing that readiness with a separate operator requires available valid approvals for all eligible checkpoints.
 
 The implementation field `root` holds checkpoint digest h_e. The status commitment or signed-list representation R_e is authenticated inside the canonical checkpoint body. These values are distinct.
 

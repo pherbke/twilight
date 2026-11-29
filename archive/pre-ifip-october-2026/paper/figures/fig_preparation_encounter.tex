@@ -1,0 +1,247 @@
+
+% Requires:
+% \usepackage{tikz}
+% \usepackage{xcolor}
+% \usetikzlibrary{arrows.meta}
+
+\definecolor{twblue}{HTML}{547A95}
+\definecolor{twgreen}{HTML}{356B52}
+\definecolor{twred}{HTML}{A04747}
+\definecolor{twgray}{HTML}{697580}
+\definecolor{twborder}{HTML}{CBD4DC}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[
+  x=1mm,y=1mm,
+  font=\fontsize{8pt}{9.5pt}\selectfont,
+  panel/.style={
+    draw=twborder,
+    fill=white,
+    rounded corners=1.5pt,
+    line width=.65pt
+  },
+  stage/.style={
+    anchor=west,
+    font=\bfseries\fontsize{8pt}{9.5pt}\selectfont,
+    inner sep=0pt
+  },
+  pbox/.style={
+    draw=twblue,
+    fill=white,
+    rounded corners=1pt,
+    text width=27mm,
+    minimum height=7.5mm,
+    align=center,
+    inner sep=1pt,
+    line width=.7pt
+  },
+  hbox/.style={
+    draw=twgreen,
+    fill=white,
+    rounded corners=1pt,
+    text width=27mm,
+    minimum height=7.5mm,
+    align=center,
+    inner sep=1pt,
+    line width=.7pt
+  },
+  checkbox/.style={
+    draw=twblue,
+    fill=white,
+    rounded corners=1pt,
+    text width=75mm,
+    minimum height=8mm,
+    align=center,
+    inner sep=1pt,
+    line width=.7pt
+  },
+  result/.style={
+    draw=twborder,
+    fill=white,
+    rounded corners=1pt,
+    text width=22mm,
+    minimum height=6.5mm,
+    align=center,
+    inner sep=1pt,
+    line width=.7pt,
+    font=\fontsize{7pt}{8pt}\selectfont
+  },
+  prepflow/.style={
+    draw=twblue,
+    line width=.65pt,
+    -{Latex[length=1.2mm]}
+  },
+  exchange/.style={
+    draw=twgreen,
+    line width=.75pt,
+    -{Latex[length=1.2mm]}
+  },
+  localstate/.style={
+    draw=twgray,
+    densely dashed,
+    line width=.6pt,
+    -{Latex[length=1.2mm]}
+  },
+  flow/.style={
+    draw=twgray,
+    line width=.6pt,
+    -{Latex[length=1.2mm]}
+  }
+]
+% Exact figure boundary, including a small stroke allowance.
+\path[use as bounding box]
+  (1.37,-0.99) rectangle (81.82,-68.37);
+
+% =================================================
+% A. ONLINE PREPARATION
+% =================================================
+\draw[panel] (2.3,-1.47) rectangle (80.93,-28.63);
+
+\node[stage,text=twblue] at (3,-3.5)
+  {A. Online preparation};
+
+\node[pbox] (issuer) at (19,-10)
+  {\textbf{Issuer}\\signs checkpoint $C_e$};
+
+\node[pbox] (service) at (64,-10)
+  {\textbf{Preparation service}\\distributes $C_e$};
+
+\draw[prepflow]
+  (issuer.east) --
+  node[above,fill=white,inner sep=.5pt]
+  {$C_e$}
+  (service.west);
+
+\node[pbox] (hcache) at (19,-24)
+  {\textbf{Holder cache}\\$W_H$; ready $E_H$};
+
+\node[pbox] (vcache) at (64,-24)
+  {\textbf{Verifier cache}\\$W_V$; admitted $S_V$};
+
+% Distribution paths are drawn separately.
+\draw[prepflow]
+  (service.south) -- (vcache.north);
+
+\draw[prepflow]
+  (service.east) -- (80,-10)
+  -- (80,-17.5)
+  -- (19,-17.5)
+  -- (hcache.north);
+
+\node[
+  fill=white,
+  text=twblue,
+  font=\fontsize{7pt}{8pt}\selectfont,
+  inner sep=.7pt
+] at (41.5,-17.5)
+  {independent synchronization};
+
+% =================================================
+% B. OFFLINE ENCOUNTER
+% =================================================
+\draw[panel] (2.53,-30) rectangle (80.77,-67.96);
+
+\node[stage,text=twgreen, fill=white, yshift=0.7pt] at (3,-32)
+  {B. Offline encounter};
+
+\node[hbox] (holder) at (19,-39.5)
+  {\textbf{Holder $H$}\\select $C^*$; construct $\pi$};
+
+\node[hbox] (verifier) at (64,-39.5)
+  {\textbf{Verifier $V$}\\verify at receipt};
+
+% Dashed arrows indicate retained local state.
+\draw[localstate]
+  (hcache.south) -- (holder.north);
+
+\draw[localstate]
+  (vcache.south) -- (verifier.north);
+
+% Verifier -> Holder: authenticated offer.
+\draw[exchange]
+  ([yshift=1.6mm]verifier.west) --
+  node[above,fill=white,inner sep=.5pt,
+       font=\fontsize{7pt}{8pt}\selectfont,
+       yshift=2.6pt]
+  {authenticated offer $O$}
+  ([yshift=1.6mm]holder.east);
+
+% Holder -> Verifier: selected checkpoint and proof.
+\draw[exchange]
+  ([yshift=-1.6mm]holder.east) --
+  node[below,fill=white,inner sep=.5pt, yshift=-2pt]
+  {$(C^*,\pi)$}
+  ([yshift=-1.6mm]verifier.west);
+
+% Verification operation.
+\node[checkbox] (check) at (41.5,-51.5)
+  {Authenticate $O,C^*$; enforce admission and receipt-time limits\\
+   Verify credential/status evidence bound to $(C^*,O)$};
+
+% Valid coordinate path: verifier to verification box.
+\draw[flow]
+  (verifier.south) -- (64,-45)
+  -- (41.5,-45)
+  -- (check.north);
+
+% =================================================
+% VERIFICATION OUTCOMES
+% =================================================
+\node[
+  result,
+  draw=twgreen,
+  text=twgreen
+] (valid) at (15,-64)
+  {\textbf{VALID}\\non-revocation};
+
+\node[
+  result,
+  draw=twred,
+  text=twred
+] (revoked) at (41.5,-64)
+  {\textbf{REVOKED}\\negative status};
+
+\node[
+  result,
+  draw=twgray,
+  text=black
+] (other) at (68,-64)
+  {\textbf{No conclusion}\\reject / defer};
+
+\draw[twgray,line width=.55pt]
+  (15,-58) -- (68,-58);
+
+\draw[flow]
+  (check.south) -- (41.5,-58);
+
+\draw[flow]
+  (15,-58) -- (valid.north);
+
+\draw[flow]
+  (41.5,-58) -- (revoked.north);
+
+\draw[flow]
+  (68,-58) -- (other.north);
+
+\end{tikzpicture}
+
+\caption{\textbf{Independent preparation and offline verification.} The holder and verifier synchronize independently before disconnection. Dashed arrows represent retained local state. Authenticated status evidence determines non-revocation or revocation; failed checks yield no conclusion.}
+
+\Description{Panel A shows an issuer signing checkpoint C_e,
+followed by checkpoint distribution to independently maintained
+holder and verifier caches. The holder maintains checkpoint
+history W_H and ready evidence E_H. The verifier maintains
+checkpoint history W_V and admitted checkpoint set S_V.
+Panel B shows an offline encounter. Dashed arrows represent
+cached local state. The verifier sends an authenticated offer
+O to the holder. The holder selects checkpoint C-star,
+constructs evidence pi, and responds with both. The verifier
+authenticates the offer and checkpoint, enforces admission
+and receipt-time limits, and verifies credential-bound status
+evidence. Green indicates authenticated non-revocation,
+red indicates authenticated revocation, and gray indicates
+no authenticated status conclusion.}
+
+\label{fig:flow}
+\end{figure}

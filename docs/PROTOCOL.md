@@ -2,7 +2,7 @@
 
 ## Applicability
 
-The verifier fixes its exact admitted checkpoint identities during preparation and imports no new identities at the encounter. A verifier permitted to import holder-carried signed state or portable independent approval can accept new identities without an identical local cached copy. Independent approval alone does not require the fixed-set restriction. Twilight's intersection study concerns that explicit restriction; it does not implement portable-approval admission.
+The verifier fixes its exact admitted checkpoint identities during preparation and imports no new identities at the encounter. A verifier permitted to import holder-carried signed state or portable independent approval can accept new identities without an identical local cached copy. Independent approval alone does not require the fixed-set restriction. The intersection study assumes this fixed set. The separate prototype in `extensions/portable_admission/` authenticates holder-carried operator approvals before issuing an offer.
 
 ## Preparation
 
@@ -22,7 +22,7 @@ Verification checks receipt bounds, supported version/suite, signed metadata, Ed
 
 ## Complete-wallet contract
 
-A production presentation must authenticate the offer and holder, verify credential possession and index assignment, and cryptographically bind the selected checkpoint and complete offer to the same encounter. The paper's conditional relation uses a digest of the canonical offer plus selected issuer/epoch/root. This is stronger than the adapter's public offer digest. The separate experimental `presentation.py` profile implements signed credential/offer/holder binding, bounded list decoding, and serialized per-session replay rejection. Private proofs, a normative wire parser, persistent protected storage, and transport integration remain unimplemented. See `FORMAL-PROTOCOL-AND-ANALYSIS.md` for the current full specification and scope.
+A production presentation must authenticate the offer and holder, verify credential possession and index assignment, and cryptographically bind the selected checkpoint and complete offer to the same encounter. The paper's conditional relation uses a digest of the canonical offer plus selected issuer/epoch/root. This is stronger than the adapter's public offer digest. The separate experimental `presentation.py` profile implements signed credential/offer/holder binding, bounded list decoding, and serialized per-session replay rejection. The handset profile separately exercises TLS over paired USB and local Wi-Fi, orderly SQLite restart and a pre-offer check of retained verifier state. Private proofs, a normative wire parser, production transport and rollback-protected persistence remain open. See `FORMAL-PROTOCOL-AND-ANALYSIS.md` for the current full specification and scope.
 
 ## Normative review clarifications
 

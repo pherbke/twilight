@@ -1,67 +1,53 @@
-\section{Evaluation}
-When does historical selection help, and when does it complete verification? Overlap means shared checkpoint identities; fresh overlap additionally meets the age bound. Under fixed admission, readiness requires an admitted fresh shared checkpoint with usable holder evidence. Selection chooses one; completion executes the verifier's required checks. \texttt{VALID} denotes authenticated non-revocation. Models and analysis answer RQ2 about readiness, controlled execution exercises RQ1, and benchmarks answer RQ3 about local costs.
+\section{Evaluation}\label{sec:evaluation}
+Fresh overlap requires a shared checkpoint within the age limit. An encounter is ready when the holder has a usable witness for a fresh, admitted checkpoint. Completion requires successful verification at receipt.
 
-\subsection{Simulation setup}
-The simulation computes hourly epoch overlap without kernel or cryptographic execution. For device $j$ with lag $L_j$, newest epoch $n_j=\lfloor-(d+L_j)\rfloor$ gives window $[n_j-k+1,n_j]$. Fresh overlap requires $|n_H-n_V|<k$ and $-\min(n_H,n_V)\le\Delta$, with times in hours. Encounters occur on publication boundaries. Both devices share offline duration $d$, retention $k$, and mean lag $s$. Each starts with $k$ consecutive checkpoints; acquisition, transport, proof failures, and offer/checkpoint expiry are excluded. The $k=1$ baseline retains only the latest version; readiness additionally requires witnesses.
+\subsection{Simulation Setup}
+At time zero, an hourly publication boundary, both devices have been offline for $d$ hours. Device $j$ lagged by $L_j$ hours at disconnection. Its newest epoch $n_j=\lfloor-(d+L_j)\rfloor$ ends a window of $k$ consecutive checkpoints. Fresh overlap requires $|n_H-n_V|<k$ and $-\min(n_H,n_V)\le\Delta$. The model excludes acquisition, delivery, proof failures and offer or checkpoint expiry. At $k=1$ both devices discard history. Under Designated the holder keeps its history and the verifier offers only its latest checkpoint.
 
-We use three lag models to test whether the retention effect depends on one distribution. The \emph{exponential} model draws independent memoryless lags. The \emph{lognormal} model uses $\sigma=1$ with the same mean and a heavier tail. The \emph{correlated} model sums a shared exponential outage and an independent delay for each device. Each component has mean $s/2$, producing pairwise correlation 0.5. The shared-outage model changes both dependence and the marginal lag distribution, so it does not isolate the causal effect of correlation.
+Exponential and lognormal lags (log-scale $\sigma=1$) have mean $s$ and are independent across devices. A third model adds shared and independent exponential components of mean $s/2$, giving correlation 0.5 and different marginals. We varied $d\in\{1,6,24,72\}$ h, $s\in\{1,6,24\}$ h, $k\in\{1,4,24\}$ and $\Delta\in\{24,72,168\}$ h. Each of the 324 cells used 100,000 trials with a SHA-256 seed derived from 2027 and its parameters. The largest pointwise 95\% Wilson half-width was 0.31 percentage points.
 
-The matrix combines $d\in\{1,6,24,72\}$ hours, $s\in\{1,6,24\}$ hours, $k\in\{1,4,24\}$ checkpoints, and $\Delta\in\{24,72,168\}$ hours: a sensitivity grid, not fitted connectivity traces. Each of 324 scenarios contains 100,000 trials, totaling 32.4 million. SHA-256-derived scenario seeds rooted at 2027 are independent of matrix order. Wilson 95\% intervals have half-widths of at most 0.31 percentage points, describing model sampling error, not uncertainty about real connectivity.
+\subsection{Analytical Readiness and Saturation}
+When does more history stop helping? For publication period $p$, integer $d/p$ and independent exponential lags of mean $s$, let $q=\exp(-p/s)$. The additional lag periods $X=\lceil L_H/p\rceil-1$ and $Y=\lceil L_V/p\rceil-1$ satisfy $\Pr[X=x]=(1-q)q^x$. Summing the tails gives $\Pr[|X-Y|<k]=1-2q^k/(1+q)$.
 
-\subsection{Retention improves overlap, not freshness}
-Figure~\ref{fig:availability} partitions modeled fresh overlap, stale-only overlap and missing overlap under exponential lags, assuming usable evidence for every retained checkpoint. At $d=s=6$ hours and $\Delta=24$ hours, fresh overlap rises from 8.1\% at $k=1$ to 44.0\% at $k=4$ and 90.5\% at $k=24$. Missing overlap falls from 91.9\% to 2.0\%; another 7.5\% have only stale overlap at $k=24$. Retention resolves modeled mismatches without extending the age bound; verification is not executed.
-
-\input{figures/fig_availability.tex}
-
-How much depends on the offered set? Table~\ref{tab:models} reuses the $k=24$ draws with witnesses for every checkpoint. \emph{Designated} offers only the verifier's latest identity; Twilight offers its retained window. Both use fixed admission and the same age bound, but offer different subsets. Readiness rises from 49.4--55.7\% to 89.4--97.0\%. \emph{Carried} instead admits the holder's newest authentic state without preinstallation, reaching 94.6--98.3\%. Its readiness needs no shared identity. Fixed admission costs 4.6, 5.2 and 1.2 percentage points relative to Carried in the exponential, lognormal and correlated models. The gap quantifies an authorization-policy restriction, not performance under identical admission rules.
-
-\input{tables/tab_policy_comparison.tex}
-
-Increasing $\Delta$ cannot create overlap; increasing $k$ cannot make an old checkpoint recent. For $d=72$, $s=24$, $k=24$, and $\Delta=168$, exponential-model fresh overlap is 62.5\% despite the permissive age bound. The zero-fresh-overlap cutoff at $d=\Delta=24$ hours follows from positive lag and hourly quantization.
-
-\subsection{Analytical readiness and saturation}
-When does retaining more history stop helping? Overlap depends on the difference between synchronization lags; freshness also limits their absolute size. For publication period $p$, integer $d/p$, and independent exponential lags of mean $s$, let $q=\exp(-p/s)$. At a publication boundary, $X=\lceil L_H/p\rceil-1$ and $Y=\lceil L_V/p\rceil-1$ count additional lag periods and satisfy $\Pr[X=x]=(1-q)q^x$. Summing the two tails $X-Y\ge k$ and $Y-X\ge k$ gives
-\[
-\Pr[|X-Y|<k]=1-\frac{2q^k}{1+q}.
-\]
-Freshness requires $X,Y\le A$, where $A=\lfloor\Delta/p\rfloor-d/p-1$. With evidence for the holder's newest $m$ checkpoints, $A\ge0$ and $1\le m\le k$, evidence-ready probability is
+Freshness requires $X,Y\le A=\lfloor\Delta/p\rfloor-d/p-1$. Given $X=x$ and witnesses for the newest $1\le m\le k$ holder checkpoints, the witness window is $[x,x+m-1]$ and the offered window $[Y,Y+k-1]$. Combining their overlap with $0\le Y\le A$ gives readiness
 \[
 \sum_{x=0}^{A}(1-q)q^x
  \left(q^{\max(0,x-k+1)}-q^{\min(A,x+m-1)+1}\right).
 \]
-The probability is zero for $A<0$. Setting $m=1$ yields the latest-witness case; setting $m=k$ yields fresh overlap. Once $k\ge A+1$, additional checkpoints cannot help at fixed $m$: they extend history beyond the age budget. The expression explains a saturation limit that the retention sweep alone does not identify. Exact enumeration and separately seeded Monte Carlo draws check it; the expression does not cover correlated or lognormal lags.
+For $A<0$ readiness is zero. At $m=k$ it equals fresh overlap. Once $k\ge A+1$, additional retention cannot help at fixed $m$: the added history exceeds the age budget. Exact enumeration and separately seeded Monte Carlo draws check the expression; it does not cover correlated or lognormal lags.
 
-Figure~\ref{fig:analytical-sensitivity} compares admission policies as mean synchronization lag increases. Figure~\ref{fig:analytical-evidence} shows how witness depth limits readiness at different mean lags. Designated requires $X\le Y\le X+k-1$ and $Y\le A$; Carried only requires $X\le A$, giving $1-q^{A+1}$ for $A\ge0$. Carried changes admission, not just selection. Longer mean lag lowers readiness for every policy, even when all retained checkpoints have usable evidence. At these settings, evidence gains saturate at $m=A+1=18$. The curves are predictions, not fitted measurements.
-
-\subsection{Historical evidence availability}
-Checkpoint retention cannot compensate for missing witnesses. We retain evidence for the holder's newest $m\le k$ epochs, requiring $\min(n_H,n_V)\ge n_H-m+1$ for the selected epoch. Reusing Table~\ref{tab:models}'s draws at $k=24$, modeled readiness is 49.4--56.2\% for $m=1$, 67.4--82.8\% for $m=4$, and 89.4--97.0\% for $m=24$. Conditional on fresh overlap, readiness is 54.6--58.0\%, 74.4--85.4\% and 100\%, respectively. Figure~\ref{fig:evidence-readiness} shows the exponential slice. Retaining 24 identities with only one witness leaves roughly half the modeled encounters unready; retaining witnesses closes that gap. No witness-loss rate is measured.
-
-\input{figures/fig_evidence_readiness.tex}
-
-A separate fixture tests whether retained witnesses remain usable. The fixture constructs 24 changing 131,072-bit states, adds 128 revocations per epoch, and revokes the target at epoch 24. Signed lists and depth-17 SHA-256 sparse-Merkle paths authenticate historical status: all paths verify at their own trusted roots; all 23 earlier paths fail at the final root. The lists total 76,832 bytes; paths contain 13,056 sibling bytes. Lists cover every index; each path covers one and excludes root authentication, indices, and metadata. Nine tests check status, substitution, and retention. Paths disclose indices; these are not equivalent wire formats.
-
-\subsection{Executed non-private completion}
-Does readiness lead to authenticated completion when other failure causes are controlled? A separate experiment executed 1,000 encounters per lag model and evidence depth, reusing each model's draws across $m=1,4,24$, with $k=24$, $d=s=6$ h and $\Delta=24$ h. Valid synthetic credentials had clear status bits to isolate compatibility failures. Trusted keys, ready signed evidence, compatible suites, unused sessions, sufficient capacity, and receipt at the common offer time supplied the remaining completion premises. Each selected response passed issuer, verifier, and holder authentication, credential-to-index binding, and receipt checks.
-
-The 9,000 attempts produced 6,434 \texttt{VALID} completions; readiness and completion coincided in every trial. Unsuccessful attempts lacked overlap, freshness, or witnesses. The pooled count summarizes nine controlled cells, not outage availability. In the exponential slice, completion was 48.9\%, 65.0\%, and 90.2\%. Figure~\ref{fig:evidence-readiness} compares these separate 1,000-trial samples with the 100,000-trial model results. Wilson 95\% intervals describe sampling uncertainty under the respective synthetic lag draws, not field variability.
+With full witness history, Designated needs $X\le Y\le X+k-1$ and $Y\le A$. Carried admits fresh holder state, so $X\le A$ suffices and readiness is $1-q^{A+1}$. Figure~\ref{fig:analytical-sensitivity} shows both policy and witness-depth sensitivity. At $d=s=6$ h, $\Delta=24$ h and hourly publication, witness gains saturate at $m=18$. The curves follow from the lag model.
 
 \input{figures/fig_analytical_sensitivity.tex}
 
-\subsection{Message size and local processing cost}
-The measurement host was an arm64 laptop running macOS 26.6.2, Python 3.12.4, and cryptography 43.0.3. The records omit the chip model and do not document repetitions across independent sessions. Medians and P95 describe operations within the recorded runs, not between-session variability. Each size used 2,000 warm-ups and 20,000 timed operations with garbage collection disabled. Compact JSON offers contained one issuer, one suite, all policy fields, a 32-byte challenge, and synthetic 256-bit digests. Selection includes an all-ready identity lookup; serialization and SHA-256 hashing are timed separately. Neither constructs a proof. Sizes exclude signatures, proofs, and transport.
+\subsection{Retention and the Age Limit}
+With $d=s=6$ h, $\Delta=24$ h and full witness history, fresh overlap under exponential lags rose from 8.1\% at $k=1$ to 44.0\% at $k=4$ and 90.5\% at $k=24$.
 
-In the $k=24$ comparison fixture, a designated offer occupies 411 bytes versus Twilight's 2,701; a 312-byte envelope without identities would require another acceptance profile.
+Table~\ref{tab:models} reuses the $k=24$ draws with full witness history. Designated offers only the verifier's latest identity; Twilight offers its window. Carried admits the holder's fresh authentic state without preinstallation.
+\input{tables/tab_policy_comparison.tex}
 
-Table~\ref{tab:micro} shows approximately linear growth with $k$. Kernel timings exclude signature verification, adversarial parsing, proof generation, transport, and user interaction.
+\input{sections/07_exposure}
 
+\subsection{How Many Witnesses Must the Holder Retain?}
+With witnesses for the holder's newest $m\le k$ epochs, readiness requires $\min(n_H,n_V)\ge n_H-m+1$. On Table~\ref{tab:models}'s draws it was 49.4--56.2\% for $m=1$, 67.4--82.8\% for $m=4$ and 89.4--97.0\% for $m=24$. Figure~\ref{fig:evidence-readiness} shows the exponential slice. No field witness-loss rate was measured.
+\input{figures/fig_evidence_readiness.tex}
+
+A 24-state fixture added 128 background revocations per epoch and revoked the target in the final epoch. Signed lists and depth-17 SHA-256 paths verified historical status at their own trusted roots; all 23 earlier paths failed at the final root. Lists covered every index; paths covered one and excluded root authentication and metadata. These are not equivalent wire formats.
+
+\subsection{Completion with the Non-private Adapter}
+A separate experiment executed 1,000 encounters per lag model and $m\in\{1,4,24\}$, reusing each model's draws with $k=24$, $d=s=6$ h and $\Delta=24$ h. Clear status bits isolated compatibility failures. We supplied signed evidence, trusted keys, compatible suites, unused sessions and sufficient capacity. We fixed receipt at the time of the offer.
+
+Of 9,000 attempts, 6,434 returned \texttt{VALID}; readiness and completion coincided in every trial. Failures lacked overlap, freshness or witnesses. Exponential-model completion was 48.9\%, 65.0\% and 90.2\% across witness depths. Figure~\ref{fig:evidence-readiness} compares these separate 1,000-trial samples with the 100,000-trial model results. Wilson intervals describe synthetic sampling uncertainty; the pooled count does not estimate field availability.
+
+\input{sections/07_lifecycle}
+
+\subsection{Message Size and Local Processing Cost}\label{sec:cost}
+On an arm64 laptop (macOS 26.6.2, Python 3.12.4, cryptography 43.0.3), we timed 20,000 selections and 20,000 offer encodings with SHA-256 per size after 2,000 selection warm-ups. We disabled garbage collection and supplied ready witnesses, one issuer and suite, policy fields, a 32-byte challenge and synthetic 256-bit digests. The records omit the chip model and independent-session count.
+
+Checking a signed 131,072-bit list with 1,298 set bits took 376.5~$\mu$s (median, P95 407.1, 5,000 checks after 500 warm-ups). In 6,434 successful laptop presentations, median creation time after selection was 357.2~$\mu$s (P95 398.7) and verification took 892.5~$\mu$s (P95 976.8).
+
+\Needspace{9\baselineskip}
+Sizes exclude signatures, proofs and transport. At $k=24$, offers used 411 bytes for Designated and 2,701 for Twilight (Table~\ref{tab:micro}).
 \input{tables/tab_kernel_cost.tex}
 
-The signed-list benchmark uses the same host and 131,072 bits with 1,298 pseudorandom set bits (about 1\% negative status). The gzip/base64url payload occupies 2,484 bytes plus a 64-byte Ed25519 signature. After 500 warm-ups, 5,000 operations authenticate, decode, size-check, match checkpoint/offer, check time policy, and read a clear bit. Median validation is 376.5~$\mu$s (P95: 407.1~$\mu$s), excluding credential proofs, transport, and JSON-LD. The body plus raw signature occupies 2,806 bytes; an illustrative JSON response occupies 3,008 bytes, excluding wallet proofs and runtime overhead.
-
-Across completed attempts, median presentation and verifier processing are 357.2 and 892.5~$\mu$s (P95: 398.7 and 976.8). The sequential measurements retain all completed trials without discarding warm-up operations. Responses occupy 1,236 JSON bytes for a deliberately compressible, regularly spaced status fixture; this size does not generalize to arbitrary lists. Timings exclude preparation, transport, and private proofs. These single-host observations describe the evaluated operations; they do not establish mobile performance or service latency. Negative fixtures are enumerated in Section~5.
-
-\input{figures/fig_analytical_evidence.tex}
-
-\subsection{Interpretation and threats to validity}
-Modeled readiness is not \texttt{VALID} or service availability under arbitrary faults. The periodic-publication, consecutive-retention model excludes clock error, travel, missed publications, forks and storage failures. Preparation traces could change readiness in either direction. Completion/readiness coincide only in the controlled execution fixture. The artifact retains raw results, seeds, benchmarks and tests.
-
+\FloatBarrier

@@ -1,0 +1,18 @@
+% Service dispositions at hour 2 from evaluation/{ordinary-cache,denial-memory}-20261125/recorded/decisions.csv.
+\begin{table}[!hb]
+\caption{Desktop decisions at hour two with a two-hour age limit. The verifier retained checkpoint metadata and had authenticated the target's revocation. How often the same EUDI reader later receives only older positive evidence for that credential in the field is unknown.}
+\label{tab:denial-memory}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Holder's full lists (control)} & \multicolumn{2}{c}{Newer witness withheld} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Verifier policy & Revoked & Valid & Revoked & Valid \\
+\midrule
+No denial memory & Deny & Allow & Allow & Allow \\
+Registry-wide minimum epoch & Deny & Allow & Defer & Defer \\
+Per-credential denial & Deny & Allow & Deny & Allow \\
+\bottomrule
+\end{tabular}
+\end{table}

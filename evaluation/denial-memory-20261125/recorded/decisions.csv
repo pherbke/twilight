@@ -1,0 +1,31 @@
+policy,phase,hour,credential,minimum_before,offered_epochs,selected_epoch,status,service,minimum_after,denial_count
+no_memory,initial,0,target,-1,0,0,VALID,ALLOW,-1,0
+no_memory,initial,0,control,-1,0,0,VALID,ALLOW,-1,0
+no_memory,verifier_disconnected,1,target,-1,0,0,VALID,ALLOW,-1,0
+no_memory,verifier_disconnected,1,control,-1,0,0,VALID,ALLOW,-1,0
+no_memory,verifier_refreshed,1.5,target,-1,0 1,1,REVOKED,DENY_REVOKED,-1,0
+no_memory,verifier_refreshed,1.5,control,-1,0 1,1,VALID,ALLOW,-1,0
+no_memory,new_evidence_evicted,2,target,-1,0 1,0,VALID,ALLOW,-1,0
+no_memory,new_evidence_evicted,2,control,-1,0 1,0,VALID,ALLOW,-1,0
+no_memory,both_stale,4,target,-1,0 1,,UNKNOWN_STALE,DEFER,-1,0
+no_memory,both_stale,4,control,-1,0 1,,UNKNOWN_STALE,DEFER,-1,0
+registry_floor,initial,0,target,-1,0,0,VALID,ALLOW,-1,0
+registry_floor,initial,0,control,-1,0,0,VALID,ALLOW,-1,0
+registry_floor,verifier_disconnected,1,target,-1,0,0,VALID,ALLOW,-1,0
+registry_floor,verifier_disconnected,1,control,-1,0,0,VALID,ALLOW,-1,0
+registry_floor,verifier_refreshed,1.5,target,-1,0 1,1,REVOKED,DENY_REVOKED,1,0
+registry_floor,verifier_refreshed,1.5,control,1,1,1,VALID,ALLOW,1,0
+registry_floor,new_evidence_evicted,2,target,1,1,,MISSING_WITNESS,DEFER,1,0
+registry_floor,new_evidence_evicted,2,control,1,1,,MISSING_WITNESS,DEFER,1,0
+registry_floor,both_stale,4,target,1,1,,UNKNOWN_STALE,DEFER,1,0
+registry_floor,both_stale,4,control,1,1,,UNKNOWN_STALE,DEFER,1,0
+credential_denial,initial,0,target,-1,0,0,VALID,ALLOW,-1,0
+credential_denial,initial,0,control,-1,0,0,VALID,ALLOW,-1,0
+credential_denial,verifier_disconnected,1,target,-1,0,0,VALID,ALLOW,-1,0
+credential_denial,verifier_disconnected,1,control,-1,0,0,VALID,ALLOW,-1,0
+credential_denial,verifier_refreshed,1.5,target,-1,0 1,1,REVOKED,DENY_REVOKED,-1,1
+credential_denial,verifier_refreshed,1.5,control,-1,0 1,1,VALID,ALLOW,-1,1
+credential_denial,new_evidence_evicted,2,target,-1,0 1,0,VALID,DENY_REMEMBERED,-1,1
+credential_denial,new_evidence_evicted,2,control,-1,0 1,0,VALID,ALLOW,-1,1
+credential_denial,both_stale,4,target,-1,0 1,,UNKNOWN_STALE,DEFER,-1,1
+credential_denial,both_stale,4,control,-1,0 1,,UNKNOWN_STALE,DEFER,-1,1
