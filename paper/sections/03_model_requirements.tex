@@ -1,0 +1,24 @@
+\section{System Model and Requirements}\label{sec:model}
+Issuer $I$ signs status updates. Holder $H$ keeps evidence. Under fixed admission the service preapproves the checkpoints verifier $V$ may use offline. The Carried policy widens that set by admitting fresh issuer-signed state from the holder under the same age limit.
+
+\paragraph{Checkpoints and evidence.}
+Each negotiation concerns one status authority publishing
+\[
+ B_e=(I,e,R_e,t_e,x_e,h_{e-1}),\quad C_e=(B_e,\sigma_e),\quad
+ h_e=\mathsf{H}(\operatorname{encode}(B_e)).
+\]
+Issuer $I$ signs the status commitment $R_e$, epoch $e$, issuance and expiry times $t_e,x_e$ and predecessor digest. The encoding fixes status scope and adapter version. Identity $id(C_e)=(I,e,h_e)$ distinguishes bodies at the same epoch. Here $R_e$ contains the encoded list.
+
+Figure~\ref{fig:windows} shows why the holder selects $C_{10}$ although both devices also retain $C_{11}$.
+\input{figures/fig_checkpoint_selection.tex}
+
+Holder and verifier retain windows $W_H,W_V$ of depth $k$. The verifier offers $S_V\subseteq\{id(C):C\in W_V\}$. The holder needs usable evidence ($C\in E_H\cap W_H$), an offered identity and a passing time check. Each device retains its highest observed epoch (\emph{\mbox{high-water mark}}) across eviction and historical lookup.
+
+\paragraph{Age and trust.}
+At verifier receipt time $T_R$, physical-age budget $\Delta$ requires
+$T_R-t_e+\epsilon+\rho\le\Delta$, where $\epsilon$ bounds verifier-clock error and $\rho$ bounds signed issuance-time error. The verifier also checks expiry. Downloading an older checkpoint leaves its issuance time unchanged. The simulations used zero clock error.
+
+A malicious relay or peer can observe, delay, replay, reorder or suppress evidence; an issuer can sign conflicting bodies. We assume unforgeable authentication, collision-resistant hashing, sound credential/status proofs, unpredictable challenges, protected local state and truthful timestamps within the clock bounds. Adapter setup and witness availability are additional premises. Unseen forks and changes after the available evidence remain unknowable offline. Twilight establishes \emph{bounded historical status}, not current issuer state. Denial-memory experiments assume permanent revocation and stable issuer/index assignments.
+
+\paragraph{Decisions.}
+At receipt the reader checks the offer, age and evidence. An authenticated revocation (\texttt{REVOKED}) lets the service record the assignment. An older \texttt{VALID} authenticates non-revocation at that checkpoint. Before granting access on return, the service checks the assignment against its denial set. Without a fresh shared witness, the service can defer and retry after reconnection. Missing or stale evidence never adds a denial. Invalid evidence is rejected, an expired offer requires restart, and resource limits cause deferral. An observed fork or rollback requires denial and audit.

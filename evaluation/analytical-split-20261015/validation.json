@@ -1,0 +1,63 @@
+{
+  "scope": "Exact analytical predictions under independent exponential lags; not measurements or field validation.",
+  "parameters": {
+    "publication_hours": 1,
+    "offline_hours": 6,
+    "max_age_hours": 24,
+    "retained_checkpoints": 24,
+    "A": 17
+  },
+  "policy_rows": 693,
+  "evidence_rows": 72,
+  "matplotlib": "3.11.2",
+  "figure_inches": [
+    7,
+    2.24
+  ],
+  "font_family": "STIXGeneral",
+  "regression_tolerance_percentage_points": 0.31,
+  "regression_checks": [
+    {
+      "policy": "designated",
+      "analytical_percent": 49.291974801151035,
+      "simulation_percent": 49.384,
+      "difference_percentage_points": -0.09202519884896532,
+      "inside_recorded_pointwise_95_interval": true
+    },
+    {
+      "policy": "twilight",
+      "analytical_percent": 90.29046154409383,
+      "simulation_percent": 90.498,
+      "difference_percentage_points": -0.2075384559061746,
+      "inside_recorded_pointwise_95_interval": false
+    },
+    {
+      "policy": "holder_carried",
+      "analytical_percent": 95.0212931632136,
+      "simulation_percent": 95.094,
+      "difference_percentage_points": -0.072706836786395,
+      "inside_recorded_pointwise_95_interval": true
+    }
+  ],
+  "interval_note": "The tolerance is not each point's confidence interval. Twilight lies just outside its recorded pointwise 95% interval.",
+  "evidence_depth_note": "Only integer depths 1 through 24 are evaluated; connecting lines guide the eye.",
+  "source_sha256": {
+    "evaluation/plot_analytical_curves.py": "ebc1698e7dade17f55b0d50e1a54cca64b08b6943ac9d4f92cccebfc162267f8",
+    "evaluation/analytical_availability.py": "1e02fce58186ef4e2b04fb17247050fe096dfc0334f4fcf2b7a18b4324026796",
+    "evaluation/policy-comparison.csv": "0a41d331a378ceea6a56005fe81355fa3c532ae23d2082148a6121c33cd43726",
+    "tests/test_analytical_curves.py": "1cb2fe15aafc2cb57c7480b0043cba7729930df86db6e5d35cdb4237021c10e1"
+  },
+  "output_sha256": {
+    "twilight_analytical_curves.pdf": "d13d2b52a175d16cb40995518bc198ee10bc5ef7a18a1ad95449da6e8b5c2dab",
+    "twilight_analytical_curves.svg": "2c0f5bd8f183530b15f9530ad99c0540ddc839c742a7c8c1046189faa1a58900",
+    "twilight_analytical_curves.png": "621369b4e5a19a2fd089e1109d217cafae6248612e07bd309a5d283440576fb7",
+    "twilight_analytical_policies.pdf": "02735c8c0fb392017c51829cfa4f9a6db3df7d71cabb6ad04ce10a36331d5858",
+    "twilight_analytical_policies.svg": "1cc0d9c4192116c32e383679e1089454b062c1b1b67100d70bc2c1c3525378c5",
+    "twilight_analytical_policies.png": "9eec21ac9f35afd44fea8a15303d58e94f6c51ab9bc59a0cfb767d7bc92b7ad7",
+    "twilight_analytical_evidence.pdf": "210d7bf7d5b0eb51ea541faeb7edae021e1a98d86e185f4c5ec1959fe3798180",
+    "twilight_analytical_evidence.svg": "791b00b93f9637f19da029c51f7bf316f2b8237d2a00419b803c5f43dbb68b88",
+    "twilight_analytical_evidence.png": "2b47f9f2ec1c48be3dc17dd60b5c208e9dfc5d73f1335472e39439978c234b0f",
+    "policy-curves.csv": "8d3362a4b5122c1eb6125ff4f8c850ee101a6c17f00f472583c9798249bca77f",
+    "evidence-curves.csv": "f3b68a46cefeea88d8174e539daf41c9c8a84dca70bfb34609a828843868440c"
+  }
+}

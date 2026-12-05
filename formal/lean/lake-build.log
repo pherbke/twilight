@@ -1,0 +1,24 @@
+ℹ [2/7] Replayed Twilight
+info: Twilight.lean:123:0: 'Twilight.candidate_eligible_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twilight.lean:124:0: 'Twilight.select_sound' does not depend on any axioms
+info: Twilight.lean:125:0: 'Twilight.select_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twilight.lean:126:0: 'Twilight.select_newest' does not depend on any axioms
+info: Twilight.lean:127:0: 'Twilight.evidence_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twilight.lean:128:0: 'Twilight.roots_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Twilight.lean:129:0: 'Twilight.stale_never_eligible' depends on axioms: [propext, Quot.sound]
+info: Twilight.lean:130:0: 'Twilight.physical_age_bound' depends on axioms: [propext, Quot.sound]
+info: Twilight.lean:131:0: 'Twilight.physical_age_budget' depends on axioms: [propext, Quot.sound]
+ℹ [4/7] Replayed ExactSelection
+info: ExactSelection.lean:173:0: 'TwilightExact.select_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactSelection.lean:174:0: 'TwilightExact.select_complete' depends on axioms: [propext, Quot.sound]
+info: ExactSelection.lean:175:0: 'TwilightExact.select_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactSelection.lean:176:0: 'TwilightExact.no_witness_no_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactSelection.lean:177:0: 'TwilightExact.acceptance_checks' depends on axioms: [propext, Quot.sound]
+info: ExactSelection.lean:178:0: 'TwilightExact.accepted_physical_age' depends on axioms: [propext, Quot.sound]
+info: ExactSelection.lean:179:0: 'TwilightExact.acceptance_evidence' depends on axioms: [propext, Quot.sound]
+ℹ [6/7] Built DenialMemory (484ms)
+info: DenialMemory.lean:90:0: 'TwilightDenial.restored_decisions' depends on axioms: [propext, Quot.sound]
+info: DenialMemory.lean:91:0: 'TwilightDenial.remembered_iff' depends on axioms: [propext, Quot.sound]
+info: DenialMemory.lean:92:0: 'TwilightDenial.no_reauthorization' depends on axioms: [propext, Quot.sound]
+info: DenialMemory.lean:93:0: 'TwilightDenial.valid_control_allowed' depends on axioms: [propext, Quot.sound]
+Build completed successfully (7 jobs).

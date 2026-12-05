@@ -1,0 +1,9 @@
+\subsection{Evidence Age and Revocation Exposure}\label{sec:exposure}
+How old is eligible evidence? We recorded the newest and oldest eligible checkpoints on the paired draws in all 324 cells. A holder can withhold newer evidence. A larger holder archive could expose more checkpoints under Carried.
+
+We lack field measurements of revocation frequency and publication delay. For Table~\ref{tab:exposure} we assumed permanent revocation 12 hours before receipt, recorded at every subsequent publication. The table gives exposure among ready encounters with full witnesses and zero clock error.
+\input{tables/tab_exposure}
+
+Both policies selected the same checkpoint in all 49,384 encounters that Designated could serve. In 24,727 of Twilight's 41,114 additional encounters, even the newest proof predated revocation. In every ready Twilight encounter, evidence exactly 24 hours old was also eligible.
+
+Carried admitted fresh holder state without preinstallation. It made another 4,596 encounters ready, for a total of 95,094. Among the 90,498 encounters both policies could serve, its newest eligible checkpoint was younger in 41,116 and the same age in the rest. These counts describe the evidence available before the verifier learns of a revocation.

@@ -1,0 +1,1352 @@
+[
+  {
+    "order": "ABC",
+    "issuer_key": "c7d9e93dfdfd885105d6dfb77e0875281428d45bb30af20866b52919a2b5e179",
+    "reader_key": "a343ab1b16559260a330473d6b354b0a2ebeb2a7f5c1cf70f187d2e11fcd2002",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "16914e65948f6e91e59ad13d585c1fcd68fc65f035c9e5fcdf1237eb5bd66bbe",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "3ae190ecd4b6e8dd9b8149b94186c0ca73c1838aad9b722287fb3b16e050c51b312f9543d0debcdb348073f82753a11210ae5c3db696739334e4f53364022a01",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "ee2d3a1c4f960716da0c88c4016f85deeac9ce3426ff6ae4d638555fa341ecde",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "b251ad984816bd855d932e341c38dec9236ca0556379b0cd1aba60379a9c0b702b55edc0e74ea22f866c71ba0e2a5bf66f8d9a113d17ba5ced75406ed0a24a05",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "be4e094f71e24796b3fc58eca1fbf52089ca5e71468e4796049c69be1e1291b9cf1a4eff678f5328a3602beaf5304b76d6e4971343e91279e5ef6d893b9db308"
+        },
+        "index": 94567,
+        "offer_digest": "10fbfb98fdf8e830b64e25b13ff462fc04697dc34023cdf8de870201d36cf698",
+        "holder_signature": "6790fb25a024ea68ef47e0ff6994e42c7d7fa1a0d1141385882397336bf92b1f01e3ab167d5dba2a5f75d0c42218bcc6cd17d53501bd94253dc02be2dca29502"
+      }
+    ],
+    "return": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "8c7113778d3dd2a5696e6d7e7cf039771dd5f9f4bde94c638483c45e40974588",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "0e7b59ab0d87abdbaeda0383ec42f7f5cd335fd7b053e2e068257e6f84a34c156827d1a4a22ee98548b81cafc1a1d11993e25ceb8cc58cb7bc60e3bac7f80108",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "ee2d3a1c4f960716da0c88c4016f85deeac9ce3426ff6ae4d638555fa341ecde",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "b251ad984816bd855d932e341c38dec9236ca0556379b0cd1aba60379a9c0b702b55edc0e74ea22f866c71ba0e2a5bf66f8d9a113d17ba5ced75406ed0a24a05",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "e6a4710e003c1fd6ab16698f65a7a355aa072fafb2e334c6a36dd514d299c640467b977062ba80ca8c6ed64885bf9af87a4d0557156fb46cf5d406e395bbba0e"
+        },
+        "index": 94567,
+        "offer_digest": "e97c3e2a66b70fe8cdeb976000f3c17e8b0b16ff6820798054f64d137459289e",
+        "holder_signature": "f6f3653ac8e05764814f00aa4bc66ebf0bcb1113df616252c49c9b42d45c25fa011a8c420b066b7416ddbe2f66e8fe7a1a5d4574bbd17ad6466337e9aa9af10b"
+      },
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "93ef8856f5a8fed969ac4d16de17a2c72f425506dbfebbc3d9d7ee3730773a82",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "bb1f1d9919ee22b66a016506e65700efd1cc8646fc6caff34ddd5ed5e3df23cac6a4771dd1a49a5cd56c233cc8f52ac4c9c5b870d0e3db3340b4c3c94eb44906",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "bad90c2409f1ab497419a2cff81aa6aeed2741ca3b8b44a87f64c66ff6523885",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "5c50fd506cf952babf63e5e38fe5cfb9706d2520d0fc36b14dd03fc2ced3073613e03f40bd2a2bc257ae24e733bf9f8675e8e97b3eeec6d47e06f033b2806705",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "e6a4710e003c1fd6ab16698f65a7a355aa072fafb2e334c6a36dd514d299c640467b977062ba80ca8c6ed64885bf9af87a4d0557156fb46cf5d406e395bbba0e"
+        },
+        "index": 517,
+        "offer_digest": "b390c692873927ed2ec2f736254bcfd695c45892f4ed762f155a100ec7f3e762",
+        "holder_signature": "e92db4facde525afb0d842fb8d249a9ae4f80cc02a304a94787a084c4ae3acf5d027ab2338c7260a07d48038969d0f212acb6ca390bd9fdb4eb2d81a28966a09"
+      },
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "98b8ce403449c5f41d60877eb842d505aea35e4a71bc1cc62965352d35fad9f1",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "5f38a61c084f0345d98f48e0d86770c6e35f3e44024836d14d7fb203d04c0cf13fe896c288099e275c9035ebb9c0a7b67fb858183e25daaf2d084ea924a93409",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "843019065d898b29126c9dc350f7a46679cba0dae2ba2f87f663392a0864b3b6",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "bf52979540a5687af97cc329c09964370cee229bdaa5324ab32b028d945d12c7e7dbc6dd7bdf1fcbfb7b7f52771df26bf1db27d57a362e7a13d0df871f0d8402",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "e6a4710e003c1fd6ab16698f65a7a355aa072fafb2e334c6a36dd514d299c640467b977062ba80ca8c6ed64885bf9af87a4d0557156fb46cf5d406e395bbba0e"
+        },
+        "index": 94566,
+        "offer_digest": "8b5f83f061dc1d2e02e197bb40639ebecbaa018e3433558d9db25c122bdfc868",
+        "holder_signature": "42ffda6d167bf3f8143225bae897df2227dee4d24e016abd2265dc29817ec20fdb0d69f41df473e76ae670d58c6a295e593e3bdbe1b01d60c0255dc189199709"
+      }
+    ]
+  },
+  {
+    "order": "ACB",
+    "issuer_key": "396b59988c03b64e555a855e57e9aa20017ffe3618c486c0235d57e6831450d2",
+    "reader_key": "a3a889491d51b639c0b49c622d6c090cc72b2470c1b8e007e447a091b0f007c6",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "e73d73191f1afbf949f044acd87a2f563257e672d6cd4af4205d0d4378e954c4",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "7be485abe25ba5ecb562f031541540c2eebbd6af27790b0c2a18e56569801dd316f5cde6805ba9d26110f1b00ed8355cf659e7e93213a98a8f0e64199d24ea0f",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "6dc624255ef2c2909b8402b72af433054512dab98729bf0b0b894f03d1fdef22",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "194a81d5f39c86a353b440b1e44d874faa3ed4f435b66ea09f204fcc6ad09b4933775898f2311426c807b19568eb71a78ccb4f95c74382bf8305666f47384307",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "e65dddf9dfabfba7788761a098e9e5c586e75a5ce7e3bc41422d0600c8722d73e66662eba380e37a057fc0fd4e5e933edbe302bc2ef7607827d63fca81533301"
+        },
+        "index": 94567,
+        "offer_digest": "632429b8f01ececafb929bda12e8a73f1fd30c97bc83ccbcf6fd1f75640c99b1",
+        "holder_signature": "007d360b068fc1cc1f3379501d2bf365b527ce5c4ccedef2d0ba090d046fac0faac3cfd79167a9b68a75e4aeeb18c4cf3098b5015adc61d3bd187e53a7f18008"
+      }
+    ],
+    "return": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "95f051fa39091258bea79e98da594339815fd86806cef9bef969659bdaeaabf5",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "c723855e83f145183a7c2f509d242a8f067273a17288e7eaed571f00def24718846e6ebb2bad7bdeb6c31f9a0e41ba28b46875d3c6505248940f8072eede3a04",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "6dc624255ef2c2909b8402b72af433054512dab98729bf0b0b894f03d1fdef22",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "194a81d5f39c86a353b440b1e44d874faa3ed4f435b66ea09f204fcc6ad09b4933775898f2311426c807b19568eb71a78ccb4f95c74382bf8305666f47384307",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "b719ba6c851b4ac086203ef272b5f415e4127fa27f8abaf180f31a83da23d4e9847ed7490c44d02b0a1e5d6049ae5a39e71f2a039c2ad72a3f257449c88c8e03"
+        },
+        "index": 94567,
+        "offer_digest": "e6b4f410761c99fa029732571988b332e2a55d417a39a06d11fe28a650fd228a",
+        "holder_signature": "6dce945b739f9aa804772fc1134ba48c8d990d5700f720eb8389ca0affc4d3dc6d455e7d1c227c029953a61e7dd4220ca94d20063f8f86fe13ff2b6a8571ac00"
+      },
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "0b97250e04a4fac4052c2b695c3faa3b12df43e8d49b0e16ae1dc6aa4d768e1b",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "d39ca97d21edbf0b7d43585e770432802aca47ed32e097ec82b5bc53d402cbfeefcb1028af66a1dfa253b1111a64fcbb2bfa01ea749ecd5fee63839d0bc37608",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "401e800806e1f3ca51394fac5b10340cc12f5b56abcffd514f80d96f4dd5992a",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "e53c31e34e079e94bda9ed75db529ee2fdb1db4a2f801f12e5bc69431f53c1769b9d41a63e9010e661dadfdfcd705a4dd45119672e54affae36f33a951515b0b",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "b719ba6c851b4ac086203ef272b5f415e4127fa27f8abaf180f31a83da23d4e9847ed7490c44d02b0a1e5d6049ae5a39e71f2a039c2ad72a3f257449c88c8e03"
+        },
+        "index": 94566,
+        "offer_digest": "9f33176ab14a020432b564c878e01568e60d6db344172793ceb14ffd1e1cf0dd",
+        "holder_signature": "5142ad6c78bca73758cf7f7ee18684b3308e7529509ec2d8d07d1eba826a7aef9a32d442af2303497a4641f94277bb2aed491cdb5786d91cf5539b7eda8e240c"
+      },
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "e5218ecb2952fb61c8226f5982234658ab6aaa7df465be4e1886d972230b4fb6",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "f50fecaaf48ae84a9eeddb3b27b08dcb7405c084f8dca14c3aeb4a0114b4f2d58d983d78c556222139a154bb188eeaee53ac3cc0ed2d2f95823634e51e42110b",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "f66ce8c205685d120e78668c57508f4460985a327fc45bad14088172d5401f18",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "d4c474670995489c1885ff8d764f06e1516cb65e8d97785ea3ce5a00b58b877847d6cae8195f1d2b0d941de430e312b0155e8ddf34fbd2be87c504620b38030c",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "b719ba6c851b4ac086203ef272b5f415e4127fa27f8abaf180f31a83da23d4e9847ed7490c44d02b0a1e5d6049ae5a39e71f2a039c2ad72a3f257449c88c8e03"
+        },
+        "index": 517,
+        "offer_digest": "9ad0e4b0fad9b335bbe621dfc161dc046fad4616f71ec352f5f3f394076aa7c4",
+        "holder_signature": "b355e06b2db6218d26747cf7dbbfdc7531e1a981e9338b665faab71cb15ff2b78f5d1077f15c887c73999784d566b9d94fc54dac77cf3cb546b45b4d02cf8c0f"
+      }
+    ]
+  },
+  {
+    "order": "BAC",
+    "issuer_key": "efb32daf1d49517ed64658a30f0cdbe4f13ebd23a2b0b2cf7d41dc7717b91d92",
+    "reader_key": "f583eb7e9a533f56df685704189e47421f21c3a1e5ba48c41fd52aab85853bd6",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "4e2434e9b9e946084da694ab0f942dcae6e8f80b8e7435b2c35b949fb191685e",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "49eb2694683df73ecc7e217f2d9e5b96befda4a620ce53a0214f6131110938835ff11ae08d7080ce2e78519a7bf672229b1b2390c600eaff5d0001a38988fe01",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "1a0ed3f97af0049a69f150c8313a1af19f4a4367acf14f50ffd98f7dbfea2059",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "3265260de138b8c1895a1c2ff0feb8c346dda9cb197423a4ae1272f9bc16f26d1e387e631d7886eec37c476dd3e56d426c922ae88e0a914f48033b83a63bec09",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "bff0b76eea9692403a667abb8c5ac743f4296402cd2b320381ffad5395050085b99e929872b3a9395b853f6fcc5b18d82f2a0ae765957a2c24db7af3bd7a4f09"
+        },
+        "index": 94567,
+        "offer_digest": "672aef225c36c0eacd6e808b3179a0b96635dca10eb69c80e14e84e991878b83",
+        "holder_signature": "e2ff4579b28e9738e8dd72bb95c6c5ca6e44945e96224b1cf00cfa7c424b46d7c1915d3297169850284b656e35e1bae3fe2c82aba87f1f851729ba7eb74bd80f"
+      }
+    ],
+    "return": [
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "9f722cc5e54f9bc54b1e35dad8b42aaa5634e4f4754f3483419030c5d640f503",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "7c9a6490d8d39d9b4276ca73b60ccef9d81b30febc4e2ce9e544d07628bceabbd3c61882267474087df7d0956a02313ace5defd59356cce90ad9a0bb7a352f0a",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "4984ca93444579a04cdf9ee39d6722fc1269ea8c1cff13824df6c9a429114b16",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "16df395604bea07af64cfdb34bb6da8351a65e6f93dd7566da2cb66bfa41c1c89af9eb678e8ef1a3d53a2d6b60e3d32a49a57988d0e0c03a50e1a23a30cf1703",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "bc324130263ed0456ae7505b5e54d53bb473ae5db0175dc3b6465ba994df2803ce86ffd01757f47e0c131c247b075666ce8fbeb47a6764ff2cd6f9496073b008"
+        },
+        "index": 517,
+        "offer_digest": "f0140283f23ee5582b55c271cf27ec0da10359e97b67959be49c92c36e11f8bf",
+        "holder_signature": "b45541fb8fcd0828c00dc1f53afc679c4dbdb959ddb18a959fdaef0b5eed9c36b9daa8c00fd8afc376d047a81f141c07f41c64655e1273a7d5adb30702d4110d"
+      },
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "0ed408759dc300d78bf0b3a4717e34da436c4770f8131bc62bcdb8913d5e4b5a",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "7bec3bba4a4568718b793edd54c8d6527a65d376994250cfa3d4ad5ca48eca67ca59ca1315af19848462a6c0411eeb9ad7f0ff606f82ce9f5261d0c7d27d4c0d",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "1a0ed3f97af0049a69f150c8313a1af19f4a4367acf14f50ffd98f7dbfea2059",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "3265260de138b8c1895a1c2ff0feb8c346dda9cb197423a4ae1272f9bc16f26d1e387e631d7886eec37c476dd3e56d426c922ae88e0a914f48033b83a63bec09",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "bc324130263ed0456ae7505b5e54d53bb473ae5db0175dc3b6465ba994df2803ce86ffd01757f47e0c131c247b075666ce8fbeb47a6764ff2cd6f9496073b008"
+        },
+        "index": 94567,
+        "offer_digest": "9d922aac73430738239d864b792d824d61cbef030d20164bcc69873d959a71b6",
+        "holder_signature": "34a59ad72cd352f8908fc094dfd33ee007ffed976462198427497d563bad5bf6c341006956918db98952ff3678e7324716827d4215962a2eff5c2c165c6cf00b"
+      },
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "ff5241d5c1215cada5c4609347943ef1a2b52e35e5ae4725d3d18b8abc9e5196",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "484c52aabd43bff5c3ec317b78bf56f5ea27278cdcef43faaa94517cce660842082ccf82df2a47f556f8562719fc0a74eeb088b64f60a06bdf7b74e450a9e001",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "2da583c2d9d0521e773da9c834fa83dc19acfa61e7a195a4fd2a8c3cf485d895",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "4c18c1f4da2b7f8c73a881b669ee0b25a94f24771e9c382de12f3a8583ed2610708b47d4771cce214ef6370218d88482d076b08abd7f7d190c83d2c7c0f0b104",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "bc324130263ed0456ae7505b5e54d53bb473ae5db0175dc3b6465ba994df2803ce86ffd01757f47e0c131c247b075666ce8fbeb47a6764ff2cd6f9496073b008"
+        },
+        "index": 94566,
+        "offer_digest": "d4766830d77c425774859d891b1b302848781a91a4aa6296cbd3ed729f785c55",
+        "holder_signature": "2f15084c648f3b9db088c677cda670abce48291bfedd8418931a1d5f270fce9c4f7e011dbfda045ce6d4df3771f0c59594c7ecdae8c2522c96ec8bda05ce020e"
+      }
+    ]
+  },
+  {
+    "order": "BCA",
+    "issuer_key": "0de822db2bba0eda5deef7c9d5472613d8ff576b6a9873e79bcd2347873d0025",
+    "reader_key": "55b96052057bd295b392c619f34f32a3c070fb1061f29389f4d4ba68588b4ae6",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "443cae97a38bc5a237da2d9db21df1710a8ea848c5a6525bc382c24db75feb2d",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "3539e49dc0f4004c25c0b65c3247f28ab3cc274d38b279607dc6e504784240e3826c72d0642a7c730b6866dad8e3b735108905b5cecf60bdb4b029b224bfa302",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "41dd73a08f47375e778fd0d2a54543d2dae00f044ba18165ed5f3f307bd21dd0",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "44153fbb64d3adc4ff7cc27fdf1e1ca0dd42e7cd6122372d7746b519dd291e1fbdd2a25a34fa53e3a631dea4b3c36ee042c549ffe2d81fee6ed9f7869a413e0e",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "bf156abf9f1349c7606773d0eba08318d8cc164965ae88069539f6e629638e8e0b7ed0f2228e50ef063f01ede5bdd09fb80b65294c59575b7a38b035a032b103"
+        },
+        "index": 94567,
+        "offer_digest": "c2aec178ea4179b79a3b0e4c1260112aa8749ed4b7348e2ebfb36e02e41189a0",
+        "holder_signature": "ee4f09d23e6a2cb7f156891cb199dc3b8a7d60bbb3d7e877902808d21846a75ee6544a65dbc6e29f457e745a47a6e621c1a755c7eba44d09c607a91c5c69380b"
+      }
+    ],
+    "return": [
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "8071b8c610c46f1c4d30b89b0aa2f3bd64e58c57d299b22c20931cb1676f9dde",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "0cb1c096c4409408cc69c18b1cb0b761ae2583020c6577f48680b8f6f3b11e892892e58699b3bfeefec4025febad3a22339834d644915de714216ffba6c7a20f",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "245ee325c5777101147f152101605d2d6b2d1dced71dd3e5c33a36eb4e7b1352",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "18bed7d9c5403cc4d4a9c5b551d5385721afe42d26631579576b857e0f860fa043dd6af1e229e7eed553f97cc53a2d0f2dc0a663ea2e7791dba6ea118bd5b40f",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "c03f1e47c2173fa0cea041ea543aa6928fdb9718fb68ccff6162cc44c9621194c84cf2ba9cee826d8762826a1c8baee7588b89fbca4b8a6211cbcb7212676303"
+        },
+        "index": 517,
+        "offer_digest": "f89848f439185dc098c7aa68e9244a822755a60e5aacd21b1f70adbc2326223e",
+        "holder_signature": "4667658c8f4fbe3a05897ec7cd28bb2d6f6e17726a905cfec244658173dd74f0bacb094293f0e572365055305c7e5aa7ae572a684d783764f51ab2256890d50d"
+      },
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "0dee1f8f2b467cfcdb82c9a685b8b3ccbe6a27194f1b2f8d3fc4f8e09bd935fe",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "06711b8ba3fa1b8acf6161847578a6354b3b7fba9c11f210f36da4545fda6e936ea74f0f86e697cd96fc6ccd67a8dd3100bb5ef9ea99373e1845e472adc73c0c",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "8683ffcfcc31e58edebb1e7ed700368bac4afd3f4461dccde8f7f0a2fce8cb1e",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "a3efbd4abe03ab1b66263a445817c21f24a69275a4dc0fad20270188434037c4f8260c2648a5769ebf2ad008785970cc114c9e532152a2e3afa4923f1c536807",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "c03f1e47c2173fa0cea041ea543aa6928fdb9718fb68ccff6162cc44c9621194c84cf2ba9cee826d8762826a1c8baee7588b89fbca4b8a6211cbcb7212676303"
+        },
+        "index": 94566,
+        "offer_digest": "1c6067dbb3d66c00b2f18272579810fb64b07a869eb80842918d21678dbb5404",
+        "holder_signature": "a826118a08c36dfbe8d2de727a12deb9b8bcf6d1f0f11f57710bca9795cebe00fe47c051d6e6d618761d0e705045b5afec0a2ef9c0854fbaa8203e05735c7e09"
+      },
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "4e433b2f29694315d3596a05f77989a8108862dbad57cf7d0a4d7da44731f449",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "badd85018892a4681bbf05aada6d6610598ee2a8e201228519a8691e7348cadeb6070f42630a8a04ca1e8b507ccb445f57feb0b27080bab57ba0d9526848cc0b",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "41dd73a08f47375e778fd0d2a54543d2dae00f044ba18165ed5f3f307bd21dd0",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "44153fbb64d3adc4ff7cc27fdf1e1ca0dd42e7cd6122372d7746b519dd291e1fbdd2a25a34fa53e3a631dea4b3c36ee042c549ffe2d81fee6ed9f7869a413e0e",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "c03f1e47c2173fa0cea041ea543aa6928fdb9718fb68ccff6162cc44c9621194c84cf2ba9cee826d8762826a1c8baee7588b89fbca4b8a6211cbcb7212676303"
+        },
+        "index": 94567,
+        "offer_digest": "f196989b3bec620618ca24868827a32bf9aa41790f792b30b091fa630d9d9ab2",
+        "holder_signature": "b77c7bad735cafc9a73a66e750327e33120d8bb4ca2271c47c13f2fef0229ecb0da09aefa61f08d46528880c4fd97f1f00389dd6e888b82852063ea25fbbee0c"
+      }
+    ]
+  },
+  {
+    "order": "CAB",
+    "issuer_key": "e758004a9f77db81e277e76092aead0a64b5b3ed9758930237596810b029a518",
+    "reader_key": "b83412fd9cd66ccb282eb4f1af57da45a4a2bec21e0f98e80d825c594cfcb637",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "8002aef46332c22288cf487d128fa0404ea8ad866591776500f157c635b6ee7d",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "7a2aa55ab43bc7dede1d4b4ba80903f717b7a1e583f0180522ffb10fc3dee6d269cf7aa15a1b0fea0091451db783a721147105cd097253d62957f33c64e7c109",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "b7b20fd9aa45910bdb705f147d9f5403b54d89f7653f73dec8869cbf95a297f7",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "d05503b261529891fc99186189bdbbf9b36b6b5b4ca33b9028130abe5edc754d7d541b09d86371651253c4c701996ea276a8ba3cfe49a67fbefea486f96f780c",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "3046db2f5408d7cd86e1ee72a8adc78f9d5bc477eb566b6aa8dbb8aff2fc8267c244d6ebc52b219822ca37d70bc87d7c885eaf65c438823403750edbc34d320b"
+        },
+        "index": 94567,
+        "offer_digest": "0492a225460813c3135d0e806b6fcaaf7b7dfd349ee3429ea7c26106090c32b9",
+        "holder_signature": "0fa753188522645e9038fc2e755202c1689577503ae16b6f6f39ee41047c7863676a0035206b6e3b2fd46223f44e0c4c038607d598dc185ecb4ebd034dd4ca08"
+      }
+    ],
+    "return": [
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "7a09048a3b36405e316c46182ad99a2a8bc8b718af86a818f1afa4711006af59",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "d12c2d7fd6baeda5629a612c620dede2b675e881bfb96c031e0340ba10df98b5a0f8d14f6a013959ae82b40b8261d2bc6a8daeab0eb258463ddffa692a4d2408",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "cb667aa090214db07713f3a9934e8b812c6ceb456118c3554798928bd57cb5d0",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "55d507aa711e20b6f2687de65514cb9152c5ed9ffd4062f89e5ddbf90ef40d0df104130d05c0ddbe9ce7b8fa9ef9a8b5506af3129a51aa7812fb22eef02f8f08",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "ae1a5f6ed7b6cf70ee814628696b1ddd4d4ca351fa9a2f72bcf8e0786f0e3d5f659ef5ba65bfa2bf85d044f881f6ed0af858cac569ceb360c6204f2edfd4890b"
+        },
+        "index": 94566,
+        "offer_digest": "fcd1c345aafbb916408deb255386a3fe0daccbd3badb119d3c3874ba52583972",
+        "holder_signature": "b76a53cbdeb626b17f350f1427906dcfec8570bab3be213d0745174ac1a627bb1a86bb0ac5477771fcb70bee948c9e276bd929fe281b386ec06f579c04f8260b"
+      },
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "8d135e566e99804d42c7492498ff5a8ef4fc83d87e8b0a73034af8b238beb052",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "902dc4d980d1a6c2692e7c39ed03db9aaf13c5ee47a19097ab504aae565d19fec090eabafb04fa2e7150632b0030f51ffa1cf22d250beb370ddab29b48b5e604",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "b7b20fd9aa45910bdb705f147d9f5403b54d89f7653f73dec8869cbf95a297f7",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "d05503b261529891fc99186189bdbbf9b36b6b5b4ca33b9028130abe5edc754d7d541b09d86371651253c4c701996ea276a8ba3cfe49a67fbefea486f96f780c",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "ae1a5f6ed7b6cf70ee814628696b1ddd4d4ca351fa9a2f72bcf8e0786f0e3d5f659ef5ba65bfa2bf85d044f881f6ed0af858cac569ceb360c6204f2edfd4890b"
+        },
+        "index": 94567,
+        "offer_digest": "fadda5fae91ae53af71b2b69ca06b073ed090dfac812d84ae084b3d0d4cd84be",
+        "holder_signature": "a727a02508edf9ce06c6c8996b43821dafa1592417f208d4529f369f6018c42356151865901338a56c316f1f3ce4cf01b8a5393ea93399b4d48cbf53ce6e4403"
+      },
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "d20628f687a468cc4ea7fedcd5a102ca2890cce5850556ad0e29cdf3c098e6a4",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "9821f11bc77e41f12c4aab1cbc1e4c4ad06f3cb540fd2010cc0877c91dbda50d8b0d48ddf16bb409417bcd1da5abfc1197649cdacf68de3d37ec4e62902e410c",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "c95219f892ade9a2fa3003506791f5494bf811e486704b99d71a8ea435b07688",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "f199f746b990dfe9348924189f26a72c5aba86da8f80260db38d53629882e9b068c3908c5c910677af2bab3073817117ff56d83cd3864b8db6f382504f155307",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "ae1a5f6ed7b6cf70ee814628696b1ddd4d4ca351fa9a2f72bcf8e0786f0e3d5f659ef5ba65bfa2bf85d044f881f6ed0af858cac569ceb360c6204f2edfd4890b"
+        },
+        "index": 517,
+        "offer_digest": "66df1c7133a7e8e9226f1134c392ccbd077b9322fd323fb68e2f7144e0a0de50",
+        "holder_signature": "f43faa8acc1a47974c71eb5c32a0dd7c74f80ff184450f79a34b2a573c9dca8cd18651f2617d3187e89ca07354b9f330e6bb5b4b440ccb70fd415d362d26a20f"
+      }
+    ]
+  },
+  {
+    "order": "CBA",
+    "issuer_key": "30ae068b95cbe3527209bd59bd2748580c659fd27eec7cf10795d485806635a4",
+    "reader_key": "07127e6c80d2b7395fae747fa867c0e81dcd6c075136bb8c810610aa2bff4f0e",
+    "initial": [
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "66b92619b593743fe6ce7af4c7558da50b5252407a78d196d22274ff0297e84e",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T01:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "ca8b35dcf0ce86ca56a380a4ea52784f9ce92772021950cf00e62f90645e712f79e223a018bd1b35470d0c2d376c678f5933474e3cea6d023cf6235850c3c80d",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "cd48f4512323f78d162db3235a16bdbf330cf5ed9b45134aa3d76dd3c0b75dc8",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "02ef8cd897082083dd2c0d53c8f021adf17365a25815d23732e5d95e92de4514eed39354733f6a955d918e28d0c730e866bd02daad29daae4f1a20bb30f8f901",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3QQQ0AAAgEoItiVKMbwo9uEIFkpwIAAAAAAAAAAAAAwDWtAAAAAOCdAYNPGzkAQAAA",
+            "epoch": 1,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T01:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904",
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "cf7620c154a3a5af88b7e032358c426deee20d8eb0d4836d5c922c0c7ae9f08b1e0f402764ea79e86da9150b04902a90c0688b2cc697ad5c918661b35216d802"
+        },
+        "index": 94567,
+        "offer_digest": "06c9b19ff2abe1154aa5b843a65e3368a0d94eb82654c750c1f1ae2cd3113bf4",
+        "holder_signature": "e7732d4465683589011c28d84818d59a70267aa725885e750b14aefc40916ccf83dc5cbfcd1afd47a43cbee76d41c711be639e81c27627dc634e5709b1814000"
+      }
+    ],
+    "return": [
+      {
+        "role": "C",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "7372610a0490d13e1fa6121ccd05fddd35df9a75e423627655140751bf13af2e",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "51970d4e72217d81e419a4f9ac58a70e7fe57094c443f89319e6193f627de3f1ebc5be8925676d77106a91ad9d816fd2e5691e2e60766aad4c8e2ceccf597403",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "4fe88429b11b7364560d57725ae07efff9177eb58b215d2d758666e08f716464",
+          94566,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "143999fb66396493c1c4ad21a9eb93f50a8294dfa19679d67c8c8a99b7660fe6766c0ec0a69efec29e47bb719453bd911cf78cf429460b98a53177f8e2439409",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "2417ccf66f65fc0f3df0a4d37d4b8ddfb681576000f2eaafa0d1f1894d8ccee060b063e585f16ee0afb5aba8cc327b91c5d768b1a78912346294d926a2387607"
+        },
+        "index": 94566,
+        "offer_digest": "9303f5acfd9465f0f03062a4aa03305a293d9edbc68b0900fdccae9f371cca5b",
+        "holder_signature": "cc53d2ab768132967547f3c99fa3ab3d17807295661f781aceffeb7b332a3ef7757dca7666b99181cb38c3a539a17c18a523b765327a530f755524345b117800"
+      },
+      {
+        "role": "B",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "b0ae59bdd2f3846f4165bdebaa8bc182367c81385af9a2e59c616002e826060c",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "189aff9fe7bd9f107c0f875283b457d37e88f7aec6abb4b8143169c6373fd2768db683426a65c6acdf63a9df4def835f463bc6d7b254ebb63695ebbdaa66a901",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "bd6587bfa5805636f1437cf2d0ea7fb3db1cbe32a71a6be4e891c9d6a404fc02",
+          517,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "56994fce571a035255a45689e337e745d1988a1b2a4f0b7091c8e4e7a1ec28c6837de2e789c44b3f60ce9cb651357778445eab7904aba6dbb2a88b2c3ab0a90e",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "2417ccf66f65fc0f3df0a4d37d4b8ddfb681576000f2eaafa0d1f1894d8ccee060b063e585f16ee0afb5aba8cc327b91c5d768b1a78912346294d926a2387607"
+        },
+        "index": 517,
+        "offer_digest": "e5b7ed32b5999215fff6c356e62a5fe9cd61f1d9ae43244954ecef8f5891b256",
+        "holder_signature": "286393d32be4ba11e2f112ffb49c2eba3730cb62fef2fc580614d337a6f8519889f20c5b0fb55224ef042e743be1a9b14965279148e7e967a9989ad34dc0df00"
+      },
+      {
+        "role": "A",
+        "offer": {
+          "acceptable": [
+            [
+              "did:example:three-credential-registry",
+              0,
+              "a6e79ba862182bf3ea4477600397212eb048e5f84ea9525843f53923f911e904"
+            ],
+            [
+              "did:example:three-credential-registry",
+              1,
+              "9241acd4879d22ad4d9c827951029a80fc455d253006ce84adc5a933cfa289aa"
+            ]
+          ],
+          "challenge": "83ca741007b7a4bee20ba37a96ece7070c27c9c7891cbf64c6f41d0078ce1f9b",
+          "context": "fixed",
+          "issuer": "did:example:three-credential-registry",
+          "max_age_us": 7200000000,
+          "proof_suites": [
+            "bitstring-ed25519-v1"
+          ],
+          "valid_for_us": 60000000,
+          "verifier_time": "2026-01-01T02:00:00.000000+00:00",
+          "version": 1
+        },
+        "offer_signature": "12aea4f7a575565881901d96c563a7303efbee948a99b43a4e43bbc9a661e69fb45eadda4f3e33dca45c63b69f0bb1e0bec48668208b0559ab18417f5c9e550a",
+        "credential": [
+          "twilight-experimental-credential-v1",
+          "did:example:three-credential-registry",
+          "cd48f4512323f78d162db3235a16bdbf330cf5ed9b45134aa3d76dd3c0b75dc8",
+          94567,
+          "2026-01-01T00:00:00+00:00",
+          "2026-01-01T10:00:00+00:00"
+        ],
+        "credential_signature": "02ef8cd897082083dd2c0d53c8f021adf17365a25815d23732e5d95e92de4514eed39354733f6a955d918e28d0c730e866bd02daad29daae4f1a20bb30f8f901",
+        "checkpoint": {
+          "body": {
+            "bit_length": 131072,
+            "encoded_list": "H4sIAAAAAAACE-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA",
+            "epoch": 0,
+            "expires_at": "2026-01-01T10:00:00.000000+00:00",
+            "issued_at": "2026-01-01T00:00:00.000000+00:00",
+            "issuer": "did:example:three-credential-registry",
+            "previous_root": null,
+            "type": "BitstringStatusListCheckpoint",
+            "version": 1
+          },
+          "signature": "2417ccf66f65fc0f3df0a4d37d4b8ddfb681576000f2eaafa0d1f1894d8ccee060b063e585f16ee0afb5aba8cc327b91c5d768b1a78912346294d926a2387607"
+        },
+        "index": 94567,
+        "offer_digest": "45f8d87cce79729d0b5f72bd6f40171e0f13a89ff3cf57689749399053302585",
+        "holder_signature": "833c335d1fb7a10f3903e05d2a7dc56867598d125b7c57c56e1bdfbf6679e1a37a03ee533538ebc505e088f8f9ad40bffd42b3dfb7a872d90cc3a075a5f7350b"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=twborder,rounded corners,align=center,text width=3.2cm,minimum height=.8cm,inner sep=4pt},
+ arr/.style={-{Latex[length=1.5mm]},draw=twgray}]
+\node[box,fill=twbluefill,text width=4.5cm] (issuer) at (0,0) {Issuer / preparation service\\authenticated checkpoints};
+\node[box,fill=twgreenfill] (holder) at (-3,-1.7) {Holder $H$\\window $W_H$, evidence $E_H$};
+\node[box,fill=twbluefill] (verifier) at (3,-1.7) {Verifier $V$\\admitted identities $S_V$};
+\draw[arr] (issuer.west) -| (holder.north);
+\node[font=\footnotesize] at (0,-.8) {independent updates};
+\draw[arr] (issuer.east) -| (verifier.north);
+\draw[arr] (verifier.west) -- node[above,font=\footnotesize]{offer $O$} (holder.east);
+\draw[arr] (holder.south) -- ++(0,-.65) -| node[pos=.25,below,font=\footnotesize]{checkpoint $C^*$; offer-bound evidence $\pi$} (verifier.south);
+\end{tikzpicture}
+\Description{An issuer or preparation service independently updates holder and verifier. Offline, the verifier sends an offer and the holder returns a checkpoint and bound evidence. No issuer contact occurs during the encounter.}
+\caption{Preparation precedes the offline encounter. The verifier checks evidence at receipt; the service then applies its access and denial-memory policy.}
+
+\label{fig:flow}
+\end{figure}

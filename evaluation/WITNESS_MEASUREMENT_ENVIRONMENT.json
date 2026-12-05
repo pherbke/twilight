@@ -1,0 +1,21 @@
+{
+  "python": "3.12.4 (v3.12.4:8e8a4baf65, Jun  6 2024, 17:33:18) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cryptography": "43.0.3",
+  "core_warmup": 2000,
+  "core_runs": 20000,
+  "readiness_callback": "Exact identity membership in a preconstructed all-ready set; no witness reconstruction or storage IO",
+  "adapter_warmup": 500,
+  "adapter_runs": 5000,
+  "source_hashes": {
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "evaluation/benchmark_witness_core.py": "5aeaa7a5745ab23d8da732e0f7ca79163d412bdf3edfb864741b53c63096d308",
+    "evaluation/benchmark_bitstring.py": "31a15850f094c7624d4c4e11c8dc82e2ccc6751342dec8c406d213c717f1cf28"
+  },
+  "active_results": [
+    "evaluation/witness-core-benchmark-results.csv",
+    "evaluation/witness-bitstring-benchmark-results.csv"
+  ]
+}

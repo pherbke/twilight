@@ -1,0 +1,25 @@
+{
+  "python": "3.12.4",
+  "cryptography": "43.0.3",
+  "sqlite": "3.45.3",
+  "orders": 6,
+  "decisions": 96,
+  "initial_decisions": 24,
+  "return_decisions": 72,
+  "independent_reader_restarts": 24,
+  "input_sha256": {
+    "evaluation/three-credential-restart-20261130/experiment.py": "c6cd674b5878b2db1fb60b35434e9671f2b6fa7715a3e126103354d105030b6b",
+    "evaluation/three-credential-restart-20261130/table_rows.py": "755bec3c173dc5cf96e493d260f051aa7903e250670ca5fee699dc195fef0767",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  },
+  "output_sha256": {
+    "decisions.csv": "926298f9f0c14a79df6356973743b090cec9a6f06ea2cf6e68a106218e946d5e",
+    "retention_rows.tex": "6106a7df82bf0daeb60b8fb3fd74f5aae1a5fdb052fe8e02dcb8ea50af853923",
+    "transcripts.json": "9fd6c0d9ee31562b1a40d09be78121c5011c39d7dbace3b05ea825f37e390c23"
+  }
+}

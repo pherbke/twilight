@@ -1,0 +1,5 @@
+runs,warmup_runs,retained_epochs,offer_bytes_json,selection_median_us,selection_p95_us,binding_median_us,binding_p95_us,python,platform
+20000,2000,1,410,1.625,1.75,4.791,5.125,3.12.4,arm64
+20000,2000,4,707,2.916,3.042,6.166,6.459,3.12.4,arm64
+20000,2000,24,2701,11.291,12.041,13.708,14.708,3.12.4,arm64
+20000,2000,168,17169,70.834,78.208,65.042,71.167,3.12.4,arm64

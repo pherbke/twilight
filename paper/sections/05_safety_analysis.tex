@@ -1,0 +1,16 @@
+\section{Safety Analysis}\label{sec:safety}
+Together, the offer and the authenticated response bind the selected issuer, epoch and digest to the encounter. Substitution requires a collision, forgery or adapter-binding failure. Consumed sessions reject duplicates. The \mbox{high-water mark} rejects incoming rollback. Conflicting retained digests reveal an observed fork. Detecting other forks requires evidence from outside the encounter, such as gossip between observers~\cite{rfc9162}.
+
+\paragraph{Machine-checked guards.}
+Lean 4.35.0 checks selection and receipt over typed inputs. Given successful admission and active-offer checks, selection returns the eligible checkpoint maximising $(e,t_e)$, or none if no checkpoint meets the issuer, identity, freshness and witness requirements. Receipt checks membership, physical age and evidence assuming a sound adapter. We compared Python and Lean selection on 578 cases and checked the Lean receipt predicate against an integer reference on 100. Authentication, canonical binding, replay protection and Python refinement remain outside these proofs.
+
+\paragraph{Remembering a permanent revocation.}
+Let $a=(I,i)$ identify a stable assignment in one registry per issuer. Lean proves by induction that the denial set contains exactly its initial entries and assignments subsequently authenticated as permanently revoked. Restart must restore the same membership. The reader denies an older positive for a recorded assignment. The executable model matches 42 decisions from the earlier two-credential desktop study and all 69 handset decisions in Section~\ref{sec:memory}.
+
+When can the reader determine an assignment's status at a reference checkpoint? Lean proves that an exact decision rule exists if and only if all histories compatible with the reader's information for that query agree on its status. The proof gives no efficiency bound. With only A's denial and the same older positive evidence for B, B could be valid or revoked at the newer checkpoint. A rule that avoids both false admission and false denial must defer B. A complete status map, or any encoding from which its bits can be recovered, distinguishes the two cases.
+
+\paragraph{Implemented checks and completion.}
+\input{results/security_cases.tex}
+Across \twSecurityNegativeCases{} deterministic negative cases in \twSecurityNegativeClasses{} classes, none returned \texttt{VALID}. Cases altered binding, signatures, admitted state, time or processing conditions, or repeated a consumed response. Two controls returned expected \texttt{VALID} and \texttt{REVOKED} decisions. The cases exercise the implemented guards.
+
+An eligible checkpoint can still fail verification at receipt. Completion requires a common sound adapter, delivery of the evidence, sufficient resources, an unused encounter and passing receipt-time checks. Clock skew can abort holder selection. Offers disclose admitted identities; responses disclose issuer, epoch, digest, suite and timing. Private proofs would not hide those public fields. The evaluated adapter also reveals the holder key and index.

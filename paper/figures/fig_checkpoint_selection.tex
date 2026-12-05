@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ box/.style={draw=twborder,rounded corners,align=center,minimum height=.65cm,inner sep=4pt},
+ cp/.style={box,minimum width=1.05cm,fill=twbluefill},
+ arr/.style={-{Latex[length=1.5mm]},draw=twgray}]
+\node[anchor=east] at (2,0) {Holder retains};
+\node[anchor=east] at (2,-.85) {Verifier admits};
+\foreach \x/\e in {2.8/8,4/9,5.2/10,6.4/11} {\node[cp] at (\x,0) {$C_{\e}$};}
+\foreach \x/\e in {5.2/10,6.4/11,7.6/12,8.8/13} {\node[cp,fill=white] at (\x,-.85) {$C_{\e}$};}
+\node[cp,draw=twgreen,fill=twgreenfill] (chosen) at (5.2,0) {$C_{10}$};
+\node[cp,dashed,draw=twgray,fill=white] at (6.4,0) {$C_{11}$};
+\node[anchor=west,align=left,font=\footnotesize] at (7.2,0) {Solid: witness ready\\Dashed: unavailable};
+\node[box,fill=twgreenfill,text width=10cm] (check) at (5.5,-1.9)
+ {Select $C_{10}$; authenticate evidence and enforce age at receipt.\\Historical status alone does not decide access after a known revocation.};
+\draw[arr] (5.2,-1.2) -- (check.north);
+\end{tikzpicture}
+\Description{Holder checkpoints 8 to 11 overlap admitted verifier checkpoints 10 to 13. Checkpoint 11 has no witness, so the holder selects 10. The verifier authenticates the evidence and checks age at receipt; service memory separately determines access.}
+\caption{Shared history enables a historical check. Both shared checkpoints pass time checks, but only $C_{10}$ has usable holder evidence. The verifier's latest state is $C_{13}$.}
+
+\label{fig:windows}
+\end{figure}

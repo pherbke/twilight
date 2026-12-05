@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[nott]{newtxtext}
+\usepackage{courier}
+\usepackage[varvw]{newtxmath}
+\usepackage{xurl}
+\newcommand{\sysname}{\textsc{Twilight\,}}
+% Keep floats after their source insertion and preceding textual introduction.
+\usepackage{flafter}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage{algpseudocode}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\pgfplotsset{compat=1.18}
+\input{results/tables.tex}
+
+% Restrained palette; redundant markers and patterns support monochrome use.
+% Color supplements labels, line styles, markers, and patterns rather than
+% carrying meaning on its own.
+\definecolor{twblue}{HTML}{003B5C}
+\definecolor{twbluefill}{HTML}{EAF2F6}
+\definecolor{twgreen}{HTML}{356B52}
+\definecolor{twgreenfill}{HTML}{EDF4F0}
+\definecolor{twgray}{HTML}{5D6871}
+\definecolor{twborder}{HTML}{ADB8BF}
+\definecolor{tworange}{HTML}{B56F2A}
+\definecolor{twred}{HTML}{A04747}
+\definecolor{twredfill}{HTML}{F8ECEC}
+
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
+% Keep hyphenated words on one page.
+\brokenpenalty=10000
+% Keep numbered headings with their opening text. The short unnumbered
+% declarations retain the class's own heading and paragraph protection.
+\NewCommandCopy{\twOriginalSection}{\section}
+\RenewDocumentCommand{\section}{s}{%
+  \IfBooleanTF{#1}{\twOriginalSection*}{\Needspace{7\baselineskip}\twOriginalSection}}
+\AddToHook{cmd/subsection/before}{\Needspace{6\baselineskip}}
+\AddToHook{cmd/paragraph/before}{\Needspace{5\baselineskip}}
+
+\AtBeginDocument{\typeout{TWILIGHT-LAYOUT:\the\textwidth,\the\textheight,\the\baselineskip}}
+
+% Keep each DOI with its publication year and retain the publisher's link.
+\AddToHook{begindocument/end}{%
+  \NewCommandCopy{\twPublisherDOI}{\doi}%
+  \renewcommand{\doi}[1]{\unskip~\mbox{\twPublisherDOI{#1}}}}

@@ -1,0 +1,42 @@
+[
+  {
+    "case": "directional",
+    "common": 2,
+    "verifier": 1.0,
+    "holder": 0.5,
+    "jaccard": 0.5,
+    "selection": "AGREED"
+  },
+  {
+    "case": "full_but_stale",
+    "common": 1,
+    "verifier": 1.0,
+    "holder": 1.0,
+    "jaccard": 1.0,
+    "selection": "UNKNOWN_STALE"
+  },
+  {
+    "case": "full_without_evidence",
+    "common": 1,
+    "verifier": 1.0,
+    "holder": 1.0,
+    "jaccard": 1.0,
+    "selection": "MISSING_WITNESS"
+  },
+  {
+    "case": "single_fresh",
+    "common": 1,
+    "verifier": 1.0,
+    "holder": 1.0,
+    "jaccard": 1.0,
+    "selection": "AGREED"
+  },
+  {
+    "case": "empty",
+    "common": 0,
+    "verifier": null,
+    "holder": null,
+    "jaccard": null,
+    "selection": "NO_COMMON_EPOCH"
+  }
+]

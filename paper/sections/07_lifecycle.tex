@@ -1,0 +1,25 @@
+\subsection{Which Revocations Survive a Reader Restart?}\label{sec:memory}
+\paragraph{Three credentials after restart.}
+Three synthetic credentials had distinct holder keys and stable indices in one registry. The hour-zero list showed all valid. The hour-one list revoked A and B. Each desktop reader authenticated A at hour one, committed its state to SQLite and exited. A new process reopened the database at hour two. Each signed offer admitted both checkpoints. All subsequent presentations used the hour-zero list at the two-hour age limit, with identical signed inputs across policies.
+
+All four policies denied A in the 24 initial decisions. Six presentation orders with fresh keys per order yielded 72 decisions after 24 restarts (Table~\ref{tab:denial-memory}). A's individual record preserved its denial. The reader with the complete newer list rechecked its signature, admission and age, then read each credential's bit. It also denied B on its first visit and admitted C in every order.
+
+\paragraph{Independent status checker.}
+We ran the unchanged go-statuslist v0.1.7 library for EUDI relying parties~\cite{gostatuslist} on its signed interoperability fixture. In each configuration the first process verified index~3 as revoked. One simulated second later a new process had no network access. With caching disabled as in the library's quick start, it reported unknown with an error for both index~3 and a previously unqueried valid index~0. With the same signed list on disk, it reported revoked and valid, respectively, without fetching. The list remained within its lifetime. These six status lookups did not exercise a service access decision.
+
+\paragraph{Updates and missing witnesses.}
+A separate two-credential test used signed W3C example bits~\cite{w3c-bsl}, a two-hour limit, revocation and holder update at hour one, and a verifier update at hour 1.5. With complete lists the presentation order did not affect the decisions. All evidence expired by age at hour four. After reconnection and eviction of the oldest entries, the target remained denied and the control regained access.
+
+With newer witnesses withheld, portable admission detected revocation at hour one and fixed admission at hour 1.5. At hour two both profiles without denial memory and native AnonCreds 0.2.3 interval requests accepted earlier evidence. The exact-time request deferred. An absent positive proof cannot establish revocation.
+
+\paragraph{Reference-wallet presentations.}
+An adapted European Commission reference wallet on an iPhone 13 Pro (iOS 27.2.1) used synthetic SD-JWTs, distinct device keys and scripted consent for \texttt{lab\_label}. In two USB runs, one with a restart, the Mac checked the presented list. Its newer signed list remained in SQLite and would have given the same decisions as the denial record.
+
+In a third run the Mac authenticated the newer list in memory and logged only the presentation token and list commitment. A fresh process found a denial for the target, none for the control and no newer list in the log or verifier files. Both later offers committed to this check. On older evidence the stateless policy admitted both credentials. Twilight admitted only the control. After the last receipt we recovered the phone's encrypted audit copy and reverified all three holder signatures.
+
+\input{results/wifi}
+\paragraph{Local Wi-Fi timing.}
+On one phone with scripted consent, we repeated the three presentations in 20 fresh sequences. The Mac timed transmission on its Wi-Fi socket to verified SQLite commit. Median times in ms (quartiles, $n=20$ per step) were \wifiRevoked{} for the first denial, \wifiOlder{} for the returning target and \wifiControl{} for the control. All 60 decisions matched the third USB run. We reverified 60 holder and 58 issuer list signatures. For the other two lists the signed live-check record survived.
+
+\paragraph{macOS retrieval.}
+Wallet kit 60c46fc3 creates a Statium fetcher per check~\cite{eudi-wallet-kit,statium}. On macOS with Statium 0.6.0, two indices shared a URL and one-hour cache allowance. In both orders, all 24 fresh-session online reads reached the origin and all eight offline reads failed. A reused session served four reads per request.

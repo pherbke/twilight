@@ -1,0 +1,773 @@
+diff --git a/EudiReferenceWallet.xcodeproj/project.pbxproj b/EudiReferenceWallet.xcodeproj/project.pbxproj
+index b1a2061..1f6c0fc 100644
+--- a/EudiReferenceWallet.xcodeproj/project.pbxproj
++++ b/EudiReferenceWallet.xcodeproj/project.pbxproj
+@@ -39,6 +39,8 @@
+ 		F0C6207E2B6A6246007F903F /* logic-analytics in Resources */ = {isa = PBXBuildFile; fileRef = F0C6207D2B6A6246007F903F /* logic-analytics */; };
+ 		F12E940F2ABC6C000086EC93 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F12E940E2ABC6C000086EC93 /* AppDelegate.swift */; };
+ 		F14907BC2ABAF54B00DDFE56 /* Application.swift in Sources */ = {isa = PBXBuildFile; fileRef = F14907BB2ABAF54B00DDFE56 /* Application.swift */; };
++		847D0D680CA84809B49A1711 /* TwilightLab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C2DD069EECF4637B057519A /* TwilightLab.swift */; };
++		A05388DD8C214CE8857AFFB9 /* TwilightRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0990641F5935458FB34CD5B0 /* TwilightRequest.swift */; };
+ 		F14907C02ABAF55000DDFE56 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F14907BF2ABAF55000DDFE56 /* Assets.xcassets */; };
+ 		F14907C32ABAF55000DDFE56 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F14907C22ABAF55000DDFE56 /* Preview Assets.xcassets */; };
+ 		F1CACAE02AC3097100B40DED /* WalletDev.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = F1CACADF2AC3097100B40DED /* WalletDev.xcconfig */; };
+@@ -103,6 +105,8 @@
+ 		F12E940E2ABC6C000086EC93 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+ 		F14907B82ABAF54B00DDFE56 /* EudiWallet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EudiWallet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		F14907BB2ABAF54B00DDFE56 /* Application.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Application.swift; sourceTree = "<group>"; };
++		6C2DD069EECF4637B057519A /* TwilightLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwilightLab.swift; sourceTree = "<group>"; };
++		0990641F5935458FB34CD5B0 /* TwilightRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwilightRequest.swift; sourceTree = "<group>"; };
+ 		F14907BF2ABAF55000DDFE56 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+ 		F14907C22ABAF55000DDFE56 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+ 		F1596BB02AD40EE000552D1B /* feature-dashboard */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = "feature-dashboard"; path = "Modules/feature-dashboard"; sourceTree = "<group>"; };
+@@ -203,6 +207,8 @@
+ 				F0FFD1DF2D82DB8C0044B5C1 /* Certificate */,
+ 				F09E1EA02AC33A6800779C25 /* Config */,
+ 				F14907BB2ABAF54B00DDFE56 /* Application.swift */,
++				6C2DD069EECF4637B057519A /* TwilightLab.swift */,
++				0990641F5935458FB34CD5B0 /* TwilightRequest.swift */,
+ 				F12E940E2ABC6C000086EC93 /* AppDelegate.swift */,
+ 				F14907BF2ABAF55000DDFE56 /* Assets.xcassets */,
+ 				F14907C12ABAF55000DDFE56 /* Preview Content */,
+@@ -288,13 +294,10 @@
+ 				F14907B42ABAF54B00DDFE56 /* Sources */,
+ 				F14907B52ABAF54B00DDFE56 /* Frameworks */,
+ 				F14907B62ABAF54B00DDFE56 /* Resources */,
+-				F09E1EA52AC3468300779C25 /* Swift Lint */,
+-				9F8701D12F6BE5BC00A865A9 /* Embed ExtensionKit Extensions */,
+ 			);
+ 			buildRules = (
+ 			);
+ 			dependencies = (
+-				9F8701CF2F6BE5BC00A865A9 /* PBXTargetDependency */,
+ 			);
+ 			name = EudiWallet;
+ 			packageProductDependencies = (
+@@ -423,6 +426,8 @@
+ 			files = (
+ 				F12E940F2ABC6C000086EC93 /* AppDelegate.swift in Sources */,
+ 				F14907BC2ABAF54B00DDFE56 /* Application.swift in Sources */,
++				847D0D680CA84809B49A1711 /* TwilightLab.swift in Sources */,
++				A05388DD8C214CE8857AFFB9 /* TwilightRequest.swift in Sources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+@@ -875,7 +880,7 @@
+ 			baseConfigurationReference = F1CACAE12AC3098C00B40DED /* WalletDemo.xcconfig */;
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+-				CODE_SIGN_ENTITLEMENTS = EudiWallet.entitlements;
++				CODE_SIGN_ENTITLEMENTS = TwilightLab/Lab.entitlements;
+ 				CODE_SIGN_IDENTITY = "Apple Development: Stylianos Tzouvaras (XA5F8Z3QP7)";
+ 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development: Stylianos Tzouvaras (XA5F8Z3QP7)";
+ 				CODE_SIGN_STYLE = Manual;
+@@ -889,7 +894,7 @@
+ 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = Wallet/Wallet.plist;
+-				INFOPLIST_KEY_CFBundleDisplayName = "EUDI Wallet";
++				INFOPLIST_KEY_CFBundleDisplayName = "Twilight EUDI Lab";
+ 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Share mdoc using BLE peripheral mode";
+ 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan QR codes in web pages";
+@@ -983,7 +988,7 @@
+ 			baseConfigurationReference = F02921612B8E07870076A58B /* WalletDemoRelease.xcconfig */;
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+-				CODE_SIGN_ENTITLEMENTS = EudiWallet.entitlements;
++				CODE_SIGN_ENTITLEMENTS = TwilightLab/Lab.entitlements;
+ 				CODE_SIGN_IDENTITY = "Apple Distribution: Netcompany-Intrasoft S.A. (AZXQE7588Y)";
+ 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution: Netcompany-Intrasoft S.A. (AZXQE7588Y)";
+ 				CODE_SIGN_STYLE = Manual;
+@@ -996,7 +1001,7 @@
+ 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = Wallet/Wallet.plist;
+-				INFOPLIST_KEY_CFBundleDisplayName = "EUDI Wallet";
++				INFOPLIST_KEY_CFBundleDisplayName = "Twilight EUDI Lab";
+ 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Share mdoc using BLE peripheral mode";
+ 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan QR codes in web pages";
+@@ -1153,21 +1158,22 @@
+ 			baseConfigurationReference = F1CACADF2AC3097100B40DED /* WalletDev.xcconfig */;
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
+-				CODE_SIGN_ENTITLEMENTS = EudiWallet.entitlements;
+-				CODE_SIGN_IDENTITY = "Apple Development: Stylianos Tzouvaras (XA5F8Z3QP7)";
+-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development: Stylianos Tzouvaras (XA5F8Z3QP7)";
+-				CODE_SIGN_STYLE = Manual;
++				CODE_SIGN_ENTITLEMENTS = TwilightLab/Lab.entitlements;
++				CODE_SIGN_IDENTITY = "Apple Development";
++				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Development";
++				CODE_SIGN_STYLE = "$(TWILIGHT_SIGNING_STYLE)";
++				TWILIGHT_SIGNING_STYLE = Automatic;
+ 				CURRENT_PROJECT_VERSION = 1;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DEVELOPMENT_ASSET_PATHS = "Wallet/Preview\\ Content";
+-				DEVELOPMENT_TEAM = AZXQE7588Y;
+-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = AZXQE7588Y;
++				DEVELOPMENT_TEAM = "$(TWILIGHT_SIGNING_TEAM)";
++				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = "$(TWILIGHT_SIGNING_TEAM)";
+ 				ENABLE_PREVIEWS = YES;
+ 				ENABLE_TESTING_SEARCH_PATHS = YES;
+ 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = Wallet/Wallet.plist;
+-				INFOPLIST_KEY_CFBundleDisplayName = "EUDI Wallet";
++				INFOPLIST_KEY_CFBundleDisplayName = "Twilight EUDI Lab";
+ 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Share mdoc using BLE peripheral mode";
+ 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan QR codes in web pages";
+@@ -1183,11 +1189,11 @@
+ 					"@executable_path/Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 26.0;
+-				MARKETING_VERSION = yyyy.mm.v;
+-				PRODUCT_BUNDLE_IDENTIFIER = eu.europa.ec.euidi.dev;
++				MARKETING_VERSION = 1.0.0;
++				PRODUCT_BUNDLE_IDENTIFIER = org.twilightlab.wallet;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+-				PROVISIONING_PROFILE_SPECIFIER = "EUDI Dev";
+-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "EUDI Dev";
++				PROVISIONING_PROFILE_SPECIFIER = "$(TWILIGHT_SIGNING_PROFILE)";
++				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "$(TWILIGHT_SIGNING_PROFILE)";
+ 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+ 				SUPPORTS_MACCATALYST = NO;
+ 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+@@ -1205,7 +1211,7 @@
+ 			baseConfigurationReference = F02921622B8E07870076A58B /* WalletDevRelease.xcconfig */;
+ 			buildSettings = {
+ 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconDev;
+-				CODE_SIGN_ENTITLEMENTS = EudiWallet.entitlements;
++				CODE_SIGN_ENTITLEMENTS = TwilightLab/Lab.entitlements;
+ 				CODE_SIGN_IDENTITY = "Apple Distribution: Netcompany-Intrasoft S.A. (AZXQE7588Y)";
+ 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution: Netcompany-Intrasoft S.A. (AZXQE7588Y)";
+ 				CODE_SIGN_STYLE = Manual;
+@@ -1218,7 +1224,7 @@
+ 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+ 				GENERATE_INFOPLIST_FILE = YES;
+ 				INFOPLIST_FILE = Wallet/Wallet.plist;
+-				INFOPLIST_KEY_CFBundleDisplayName = "EUDI Wallet";
++				INFOPLIST_KEY_CFBundleDisplayName = "Twilight EUDI Lab";
+ 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
+ 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Share mdoc using BLE peripheral mode";
+ 				INFOPLIST_KEY_NSCameraUsageDescription = "Scan QR codes in web pages";
+@@ -1235,7 +1241,7 @@
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 26.0;
+ 				MARKETING_VERSION = yyyy.mm.v;
+-				PRODUCT_BUNDLE_IDENTIFIER = eu.europa.ec.euidi.dev;
++				PRODUCT_BUNDLE_IDENTIFIER = org.twilightlab.wallet;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "EUDI Dev Release";
+ 				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "EUDI Dev Release";
+diff --git a/Modules/logic-api/Sources/Provider/NetworkSessionProvider.swift b/Modules/logic-api/Sources/Provider/NetworkSessionProvider.swift
+index deba04b..44b5192 100644
+--- a/Modules/logic-api/Sources/Provider/NetworkSessionProvider.swift
++++ b/Modules/logic-api/Sources/Provider/NetworkSessionProvider.swift
+@@ -24,6 +24,6 @@ final class NetworkSessionProviderImpl: NetworkSessionProvider {
+   let urlSession: URLSession
+ 
+   init() {
+-    self.urlSession = URLSession.shared
++    self.urlSession = Bundle.main.bundleIdentifier == "org.twilightlab.wallet" ? TwilightLabNetworking.session : URLSession.shared
+   }
+ }
+diff --git a/Modules/logic-api/Sources/Provider/TwilightLabNetworking.swift b/Modules/logic-api/Sources/Provider/TwilightLabNetworking.swift
+new file mode 100644
+index 0000000..0cfbf1a
+--- /dev/null
++++ b/Modules/logic-api/Sources/Provider/TwilightLabNetworking.swift
+@@ -0,0 +1,40 @@
++import Foundation
++import Security
++
++/// Trust the operator-imported lab CA only for its HTTPS origin and only in the lab app.
++public final class TwilightLabNetworking: NSObject, URLSessionDelegate, URLSessionTaskDelegate, @unchecked Sendable {
++  public static let session = URLSession(configuration: .ephemeral, delegate: TwilightLabNetworking(), delegateQueue: nil)
++  private static let key = "twilight.reader.trust.v1"
++  private struct Pin: Codable { let origin: URL; let ca: Data }
++
++  public static func configure(origin: String, caDER: String) throws {
++    guard Bundle.main.bundleIdentifier == "org.twilightlab.wallet",
++          let url = URL(string: origin), url.scheme == "https", url.host != nil,
++          url.user == nil, url.password == nil, url.path.isEmpty, url.query == nil, url.fragment == nil,
++          let ca = Data(base64Encoded: caDER), SecCertificateCreateWithData(nil, ca as CFData) != nil
++    else { throw URLError(.badURL) }
++    UserDefaults.standard.set(try JSONEncoder().encode(Pin(origin: url, ca: ca)), forKey: key)
++  }
++
++  public func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
++                         completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
++    let space = challenge.protectionSpace
++    guard space.authenticationMethod == NSURLAuthenticationMethodServerTrust,
++          let data = UserDefaults.standard.data(forKey: Self.key),
++          let pin = try? JSONDecoder().decode(Pin.self, from: data),
++          space.host.lowercased() == pin.origin.host?.lowercased(), space.port == (pin.origin.port ?? 443)
++    else { completionHandler(.performDefaultHandling, nil); return }
++    guard let trust = space.serverTrust, let ca = SecCertificateCreateWithData(nil, pin.ca as CFData),
++          SecTrustSetPolicies(trust, SecPolicyCreateSSL(true, space.host as CFString)) == errSecSuccess,
++          SecTrustSetAnchorCertificates(trust, [ca] as CFArray) == errSecSuccess,
++          SecTrustSetAnchorCertificatesOnly(trust, true) == errSecSuccess,
++          SecTrustSetNetworkFetchAllowed(trust, false) == errSecSuccess, SecTrustEvaluateWithError(trust, nil)
++    else { completionHandler(.cancelAuthenticationChallenge, nil); return }
++    completionHandler(.useCredential, URLCredential(trust: trust))
++  }
++
++  public func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
++                         newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
++    completionHandler(nil)
++  }
++}
+diff --git a/Modules/logic-business/Sources/Extension/Bundle+Extensions.swift b/Modules/logic-business/Sources/Extension/Bundle+Extensions.swift
+index d92aafa..1eee02f 100644
+--- a/Modules/logic-business/Sources/Extension/Bundle+Extensions.swift
++++ b/Modules/logic-business/Sources/Extension/Bundle+Extensions.swift
+@@ -47,7 +47,7 @@ public extension Bundle {
+   /// App Group identifier shared between the main app and its extensions.
+   static func getAppGroupIdentifier() -> String? {
+     let mainAppBundleID = getMainAppBundleID()
+-    guard !mainAppBundleID.isEmpty else { return nil }
++    guard !mainAppBundleID.isEmpty, mainAppBundleID != "org.twilightlab.wallet" else { return nil }
+     return "group.\(mainAppBundleID)"
+   }
+ 
+diff --git a/Modules/logic-core/Sources/Config/WalletKitConfig.swift b/Modules/logic-core/Sources/Config/WalletKitConfig.swift
+index a33967b..98ec574 100644
+--- a/Modules/logic-core/Sources/Config/WalletKitConfig.swift
++++ b/Modules/logic-core/Sources/Config/WalletKitConfig.swift
+@@ -247,7 +247,10 @@ struct WalletKitConfigImpl: WalletKitConfig {
+   }
+ 
+   var vpConfig: OpenId4VpConfiguration {
+-    .init(
++    if Bundle.main.bundleIdentifier == "org.twilightlab.wallet" {
++      return .init(clientIdSchemes: [.redirectUri], validateRegistrationCertificate: false)
++    }
++    return .init(
+       clientIdSchemes: [.x509SanDns, .x509Hash],
+       supportedTransactionDataTypes: supportedTransactionDataTypes,
+       validateRegistrationCertificate: validateIssuerRegistrationCertificate
+diff --git a/Wallet/Application.swift b/Wallet/Application.swift
+index dc259f7..6fe5d30 100644
+--- a/Wallet/Application.swift
++++ b/Wallet/Application.swift
+@@ -25,6 +25,8 @@ struct Application: App {
+   @State var blurType: BlurType = .none
+   @State var toolbarConfig: UIConfig.ToolBar = .init(Theme.shared.color.secondaryLabel)
+ 
++  @State private var twilightSheet = TwilightLabView.requestedRun != nil
++
+   private let routerHost: RouterHost
+   private let deepLinkController: DeepLinkController
+   private let walletKitController: WalletKitController
+@@ -62,19 +64,17 @@ struct Application: App {
+             .ignoresSafeArea(.all)
+         }
+       }
+-      .onOpenURL { url in
+-        if let deepLink = deepLinkController.hasDeepLink(url: url) {
+-          Task {
+-            deepLinkController.handleDeepLinkAction(
+-              routerHost: routerHost,
+-              deepLinkExecutable: deepLink,
+-              remoteSessionCoordinator: deepLink.requiresCoordinator
+-              ? await walletKitController.startSameDevicePresentation(deepLink: deepLink.link)
+-              : nil
+-            )
+-          }
++      .overlay(alignment: .bottomTrailing) {
++        if Bundle.main.bundleIdentifier == "org.twilightlab.wallet" && scenePhase == .active {
++          Button("Twilight") { twilightSheet = true }.buttonStyle(.borderedProminent).padding()
+         }
+       }
++      .sheet(isPresented: $twilightSheet) {
++        TwilightLabView(controller: walletKitController) { url in route(url, labRequest: true) }
++      }
++      .onOpenURL { url in
++        if Bundle.main.bundleIdentifier != "org.twilightlab.wallet" { route(url) }
++      }
+       .onChange(of: scenePhase) {
+         switch scenePhase {
+         case .background:
+@@ -91,6 +91,28 @@ struct Application: App {
+       })
+     }
+   }
++
++  private func route(_ url: URL, labRequest: Bool = false) {
++    var routingURL = URLComponents(url: url, resolvingAgainstBaseURL: false)
++    if labRequest { routingURL?.scheme = "twilightlab-openid4vp" }
++    if let appURL = routingURL?.url, let deepLink = deepLinkController.hasDeepLink(url: appURL) {
++      Task {
++        let coordinator: RemoteSessionCoordinator?
++        if labRequest {
++          coordinator = await walletKitController.startCrossDevicePresentation(urlString: url.absoluteString)
++        } else if deepLink.requiresCoordinator {
++          coordinator = await walletKitController.startSameDevicePresentation(deepLink: deepLink.link)
++        } else {
++          coordinator = nil
++        }
++        deepLinkController.handleDeepLinkAction(
++          routerHost: routerHost,
++          deepLinkExecutable: deepLink,
++          remoteSessionCoordinator: coordinator
++        )
++      }
++    }
++  }
+ }
+ 
+ extension Application {
+diff --git a/Wallet/TwilightLab.swift b/Wallet/TwilightLab.swift
+new file mode 100644
+index 0000000..dfd0b7e
+--- /dev/null
++++ b/Wallet/TwilightLab.swift
+@@ -0,0 +1,317 @@
++import logic_assembly
++import SwiftUI
++import Network
++import UniformTypeIdentifiers
++
++@MainActor
++struct TwilightLabView: View {
++  let controller: WalletKitController
++  let present: (URL) -> Void
++  @State private var importing = false
++  @State private var busy = false
++  @State private var message = "Import holder.json from the reader."
++  @Environment(\.dismiss) private var dismiss
++
++  static var requestedRun: String? {
++    let args = ProcessInfo.processInfo.arguments
++    guard Bundle.main.bundleIdentifier == "org.twilightlab.wallet",
++          let i = args.firstIndex(of: "--twilight-usb-run"), i + 1 < args.count else { return nil }
++    let run = args[i + 1]
++    return run.count == 24 && run.allSatisfy({ $0.isHexDigit }) ? run : nil
++  }
++  @State private var startedUSB = false
++  private var documents: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
++  private var storage: URL {
++    FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
++      .appendingPathComponent("twilight-holder.json")
++  }
++  private func setup() throws -> TwilightSetup {
++    let incoming = documents.appendingPathComponent("twilight-holder.json")
++    if FileManager.default.fileExists(atPath: incoming.path) {
++      let config = try importSetup(from: incoming)
++      try FileManager.default.removeItem(at: incoming)
++      return config
++    }
++    guard FileManager.default.fileExists(atPath: storage.path) else {
++      throw LabError.invalid("No reader setup. Transfer twilight-holder.json to this app over USB or choose Import reader setup.")
++    }
++    let config = try JSONDecoder().decode(TwilightSetup.self, from: Data(contentsOf: storage))
++    try TwilightLabNetworking.configure(origin: config.origin, caDER: config.caDER)
++    return config
++  }
++  private func importSetup(from url: URL) throws -> TwilightSetup {
++    let config = try JSONDecoder().decode(TwilightSetup.self, from: Data(contentsOf: url))
++    if let run = Self.requestedRun, config.run != run { throw LabError.invalid("USB run identifier mismatch") }
++    let epochs = try config.checkpoints.map {
++      try JSONDecoder().decode(ListBody.self, from: $0.verified(key: config.statusKey)).epoch
++    }
++    guard epochs.sorted() == [0, 1] else { throw LabError.invalid("Expected signed epochs zero and one") }
++    try TwilightLabNetworking.configure(origin: config.origin, caDER: config.caDER)
++    try save(config)
++    return config
++  }
++  private func record(_ text: String) {
++    message = text
++    let entry = (Self.requestedRun ?? "manual") + " " + text
++    try? Data(entry.utf8).write(to: documents.appendingPathComponent("twilight-progress.txt"), options: .atomic)
++  }
++  private func withhold(_ config: inout TwilightSetup) throws {
++    config.checkpoints = try config.checkpoints.filter {
++      try JSONDecoder().decode(ListBody.self, from: $0.verified(key: config.statusKey)).epoch == 0
++    }
++    guard config.checkpoints.count == 1 else { throw LabError.invalid("Missing epoch zero") }
++    try save(config)
++  }
++
++  private func automatedRun(_ run: String) async {
++    busy = true
++    defer { busy = false }
++    var tunnel: TwilightUSBTunnel?
++    defer { tunnel?.stop() }
++    var phase = "USB import"
++    do {
++      record(phase)
++      var config = try setup()
++      guard config.run == run else { throw LabError.invalid("Transfer the configuration for this run") }
++      if config.origin == "https://127.0.0.1:18446" {
++        phase = "USB tunnel"
++        tunnel = try TwilightUSBTunnel()
++        try await tunnel?.start()
++      }
++      phase = "Reading reader progress"
++      record(phase)
++      let empty = Data("{}".utf8)
++      func count() async throws -> Int {
++        let data = try await post("/progress", empty, config)
++        guard let progress = try JSONDecoder().decode([String:Int].self, from: data)["accepted"],
++              (0...3).contains(progress) else { throw LabError.invalid("Invalid reader progress") }
++        return progress
++      }
++      var step = try await count()
++      if step == 0 {
++        phase = "Enrollment"
++        record(phase)
++        try await enroll()
++      } else {
++        // The Mac has accepted a response. Resume using the issued device keys and documents.
++        phase = "Restoring issued documents"
++        record(phase)
++        try await controller.loadDocuments()
++      }
++      while step < 3 {
++        phase = "Presentation " + String(step + 1)
++        record(phase + " — reading signed offer")
++        if step > 0 { try withhold(&config) }
++        let role = step == 2 ? "control" : "target"
++        let packet = try JSONDecoder().decode(TwilightEnvelope.self, from: await post("/offer", empty, config))
++        let offer = try JSONDecoder().decode(LabOffer.self, from: packet.verified(key: config.readerKey))
++        guard offer.step == step && offer.role == role else { throw LabError.invalid("Unexpected experiment step") }
++        let url = try TwilightRequest.build(setup: config, packet: packet)
++        let coordinator = await controller.startCrossDevicePresentation(urlString: url.absoluteString)
++        defer { coordinator.stopPresentation() }
++        record(phase + " — reading WalletKit request")
++        await coordinator.initialize()
++        let request = try await coordinator.requestReceived()
++        // Enrolment gives this disposable document a run-specific ID. Never select unrelated documents.
++        let id = "twilight-" + run + "-" + role
++        let matches = request.itemSets.flatMap { $0 }.filter {
++          $0.docId == id && $0.isSdJwt && $0.docTypeOrVct == "urn:twilight:" + role && $0.isValid
++        }
++        guard let doc = matches.first else { throw LabError.invalid("WalletKit did not select the enrolled " + role) }
++        let items = doc.selectedItemsDictionary
++        guard items.count == 1, let claims = items[""], claims.count == 1,
++              claims[0].elementPath == ["lab_label"] else { throw LabError.invalid("Unexpected disclosure") }
++        record(phase + " — WalletKit signing and delivery")
++        try await coordinator.sendResponse(response: RequestItemsWrapper(dictionary: [id:items]))
++        let next = try await count()
++        guard next == step + 1 else { throw LabError.invalid("The reader has not accepted this presentation") }
++        step = next
++      }
++      record("Completed: the reader stored all three responses.")
++    } catch { record(phase + " failed: " + error.localizedDescription) }
++  }
++
++  private func save(_ setup: TwilightSetup) throws {
++    try FileManager.default.createDirectory(at: storage.deletingLastPathComponent(), withIntermediateDirectories: true)
++    try JSONEncoder().encode(setup).write(to: storage, options: [.atomic, .completeFileProtection])
++  }
++  private func post(_ path: String, _ body: Data, _ setup: TwilightSetup) async throws -> Data {
++    guard let url = URL(string: setup.origin + path), url.scheme == "https",
++          url.host != nil else { throw LabError.invalid("Expected a lab HTTPS endpoint") }
++    var req = URLRequest(url: url)
++    req.httpMethod = "POST"
++    req.timeoutInterval = 12
++    req.httpBody = body
++    req.setValue("Bearer " + setup.token, forHTTPHeaderField: "Authorization")
++    req.setValue("application/json", forHTTPHeaderField: "Content-Type")
++    let (data, response) = try await TwilightLabNetworking.session.data(for: req)
++    guard (response as? HTTPURLResponse)?.statusCode == 200 else {
++      throw LabError.invalid(String(decoding: data.prefix(300), as: UTF8.self))
++    }
++    return data
++  }
++  private func enroll() async throws {
++    let config = try setup()
++    let wallet = await controller.wallet
++    let options = CredentialOptions(credentialPolicy: .rotateUse, batchSize: 1)
++    let keyOptions = KeyOptions(curve: .P256, secureAreaName: SecureEnclaveSecureArea.name, accessControl: .empty)
++    var keys: [String: [String: String]] = [:]
++    var requests: [String: IssueRequest] = [:]
++    for role in ["target", "control"] {
++      let id = "twilight-" + config.run + "-" + role
++      let request = try await wallet.beginIssueDocument(id: id, credentialOptions: options, keyOptions: keyOptions)
++      // Retrying enrollment reuses the key already created for this run and role.
++      let key: CoseKey
++      if let existing = try? await request.secureArea.getPublicKey(id: id, index: 0, curve: .P256) {
++        key = existing
++      } else {
++        guard let first = try await request.createKeyBatch().first else { throw LabError.invalid("No holder key") }
++        key = first
++      }
++      keys[role] = ["kty":"EC","crv":"P-256","x":Data(key.x).labBase64(),"y":Data(key.y).labBase64()]
++      requests[role] = request
++    }
++    #if targetEnvironment(simulator)
++    let runtime = "simulator"
++    #else
++    let runtime = "iphoneos"
++    #endif
++    let enrollment: [String: Any] = [
++      "keys": keys, "environment": ["runtime": runtime, "os": UIDevice.current.systemVersion,
++                                    "bundle": Bundle.main.bundleIdentifier ?? ""]
++    ]
++    let response = try await post("/enroll", JSONSerialization.data(withJSONObject: enrollment), config)
++    let docs = try JSONDecoder().decode([String:String].self, from: response)
++    for role in ["target", "control"] {
++      guard let compact = docs[role], let request = requests[role] else { throw LabError.invalid("Incomplete enrollment") }
++      let vct = "urn:twilight:" + role
++      let keyInfo = DocKeyInfo(secureAreaName: request.secureAreaName, batchSize: 1, credentialPolicy: .rotateUse)
++      let metadata = DocMetadata(credentialIssuerIdentifier: "https://issuer.twilight.invalid", configurationIdentifier: vct,
++        docType: vct, display: nil, issuerDisplay: nil, claims: nil, authorizedRequestData: nil, keyOptions: keyOptions, credentialOptions: options)
++      let doc = WalletStorage.Document(id: request.id, docType: vct, docDataFormat: .sdjwt,
++        data: Data(compact.utf8), docKeyInfo: keyInfo.toData(), createdAt: .now, metadata: metadata.toData(),
++        displayName: "Twilight " + role, status: .issued)
++      try await wallet.endIssueDocument(doc, batch: nil)
++    }
++    _ = try await wallet.loadDocuments(status: .issued)
++    message = "Target and control stored in the wallet."
++  }
++  private func work(_ action: @escaping @MainActor () async throws -> Void) {
++    busy = true
++    Task {
++      defer { busy = false }
++      do { try await action() } catch { message = error.localizedDescription }
++    }
++  }
++  var body: some View {
++    NavigationStack {
++      Form {
++        Text(message)
++        Button("Import reader setup") { importing = true }
++        Button("Enroll two test credentials") { work { try await enroll() } }
++        Button("Present to lab reader") { work {
++          let config = try setup()
++          let data = try await post("/offer", Data("{}".utf8), config)
++          let url = try TwilightRequest.build(setup: config, packet: JSONDecoder().decode(TwilightEnvelope.self, from: data))
++          dismiss()
++          present(url)
++        } }
++        Button("Withhold the newer witness") { work {
++          var config = try setup()
++          try withhold(&config)
++          message = "Only epoch zero is available for the next presentations."
++        } }
++      }.disabled(busy)
++        .navigationTitle("Twilight")
++        .task {
++          guard let run = Self.requestedRun, !startedUSB else { return }
++          startedUSB = true
++          await automatedRun(run)
++        }
++        .toolbar { Button("Close") { dismiss() } }
++        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
++          do {
++            let url = try result.get()
++            let access = url.startAccessingSecurityScopedResource()
++            defer { if access { url.stopAccessingSecurityScopedResource() } }
++            _ = try importSetup(from: url)
++            message = "Reader setup imported."
++          } catch { message = error.localizedDescription }
++        }
++    }
++  }
++}
++
++// Both listeners are loopback-only. usbmux connects the paired Mac to the second port.
++// Forward TLS records verbatim, including the wallet's unmodified OpenID4VP direct POST.
++private final class TwilightUSBTunnel: @unchecked Sendable {
++  private let queue = DispatchQueue(label: "org.twilightlab.usb")
++  private let appSide: NWListener
++  private let macSide: NWListener
++  private var clients: [NWConnection] = []
++  private var peers: [NWConnection] = []
++  private var live: [UUID: [NWConnection]] = [:]
++
++  init() throws {
++    func listener(_ port: UInt16) throws -> NWListener {
++      let options = NWParameters.tcp
++      options.allowLocalEndpointReuse = true
++      options.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: port)!)
++      return try NWListener(using: options)
++    }
++    appSide = try listener(18446)
++    macSide = try listener(18447)
++  }
++  func start() async throws {
++    try await listen(appSide, app: true)
++    try await listen(macSide, app: false)
++  }
++  private func listen(_ listener: NWListener, app: Bool) async throws {
++    listener.newConnectionHandler = { [weak self] connection in
++      guard let self else { connection.cancel(); return }
++      connection.start(queue: queue)
++      if app { clients.append(connection) } else { peers.append(connection) }
++      if !clients.isEmpty, !peers.isEmpty {
++        let client = clients.removeFirst(), peer = peers.removeFirst(), id = UUID()
++        live[id] = [client, peer]
++        relay(client, to: peer, id: id)
++        relay(peer, to: client, id: id)
++      }
++    }
++    try await withCheckedThrowingContinuation { (resume: CheckedContinuation<Void, Error>) in
++      listener.stateUpdateHandler = { state in
++        switch state {
++        case .ready: listener.stateUpdateHandler = nil; resume.resume()
++        case .failed(let error): listener.stateUpdateHandler = nil; resume.resume(throwing: error)
++        default: break
++        }
++      }
++      listener.start(queue: queue)
++    }
++  }
++  private func relay(_ from: NWConnection, to: NWConnection, id: UUID) {
++    from.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] data, _, done, error in
++      guard let self, live[id] != nil else { return }
++      if error != nil { finish(id); return }
++      to.send(content: data, contentContext: done ? .finalMessage : .defaultMessage,
++              isComplete: true, completion: .contentProcessed { [weak self] error in
++        guard let self else { return }
++        if error != nil { finish(id) }
++        else if !done { relay(from, to: to, id: id) }
++      })
++    }
++  }
++  private func finish(_ id: UUID) {
++    live.removeValue(forKey: id)?.forEach { $0.cancel() }
++  }
++  func stop() {
++    queue.async { [self] in
++      appSide.cancel()
++      macSide.cancel()
++      (clients + peers + live.values.flatMap { $0 }).forEach { $0.cancel() }
++      clients.removeAll()
++      peers.removeAll()
++      live.removeAll()
++    }
++  }
++}
+diff --git a/Wallet/TwilightRequest.swift b/Wallet/TwilightRequest.swift
+new file mode 100644
+index 0000000..2d379fe
+--- /dev/null
++++ b/Wallet/TwilightRequest.swift
+@@ -0,0 +1,99 @@
++import Foundation
++import CryptoKit
++
++enum LabError: LocalizedError {
++  case invalid(String)
++  var errorDescription: String? {
++    switch self { case .invalid(let message): return message }
++  }
++}
++
++extension Data {
++  func labBase64() -> String {
++    base64EncodedString().replacingOccurrences(of: "+", with: "-")
++      .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
++  }
++  init(labBase64 value: String) throws {
++    let padded = value.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
++    guard let bytes = Data(base64Encoded: padded + String(repeating: "=", count: (4 - padded.count % 4) % 4))
++    else { throw LabError.invalid("Invalid base64url value") }
++    self = bytes
++  }
++}
++
++struct TwilightEnvelope: Codable {
++  let body: String
++  let signature: String
++
++  func verified(key: String) throws -> Data {
++    let bytes = try Data(labBase64: body)
++    let pub = try Curve25519.Signing.PublicKey(rawRepresentation: Data(labBase64: key))
++    guard pub.isValidSignature(try Data(labBase64: signature), for: bytes)
++    else { throw LabError.invalid("Invalid lab signature") }
++    return bytes
++  }
++}
++
++struct TwilightSetup: Codable {
++  let run, origin, token, readerKey, statusKey, caDER: String
++  var checkpoints: [TwilightEnvelope]
++}
++
++struct LabOffer: Decodable {
++  let run, role, aud: String
++  let step, issued, expires, maxAge: Int
++  let roots: [String]
++}
++
++struct ListBody: Decodable {
++  let issuer, issued_at, expires_at: String
++  let epoch: Int
++}
++
++enum TwilightRequest {
++  static func build(setup: TwilightSetup, packet: TwilightEnvelope, now: Date = .now) throws -> URL {
++    let decoder = JSONDecoder()
++    let body = try packet.verified(key: setup.readerKey)
++    let offer = try decoder.decode(LabOffer.self, from: body)
++    let timestamp = Int(now.timeIntervalSince1970)
++    let response = setup.origin + "/present"
++    guard offer.run == setup.run, offer.aud == "redirect_uri:" + response,
++          (0..<3).contains(offer.step), ["target", "control"].contains(offer.role),
++          offer.issued <= timestamp, timestamp <= offer.expires, offer.maxAge == 7200
++    else { throw LabError.invalid("Unexpected or expired request") }
++    let format = ISO8601DateFormatter()
++    format.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
++    var selected: (Int, String, TwilightEnvelope)?
++    for candidate in setup.checkpoints {
++      let data = try candidate.verified(key: setup.statusKey)
++      let list = try decoder.decode(ListBody.self, from: data)
++      let root = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
++      guard list.issuer == "urn:twilight:registry:1", offer.roots.contains(root),
++            let issued = format.date(from: list.issued_at), let expires = format.date(from: list.expires_at),
++            issued <= now, now <= expires, now.timeIntervalSince(issued) <= Double(offer.maxAge) else { continue }
++      if selected == nil || list.epoch > selected!.0 { selected = (list.epoch, root, candidate) }
++    }
++    guard let (_, root, evidence) = selected else { throw LabError.invalid("No fresh, offered checkpoint with local evidence") }
++    let offerHash = Data(SHA256.hash(data: body)).labBase64()
++    let nonce = Data(SHA256.hash(data: Data(("Twilight-SDJWT-v1|" + offerHash + "|" + root).utf8))).labBase64()
++    let query: [String: Any] = ["credentials": [["id": "credential", "format": "dc+sd-jwt",
++      "meta": ["vct_values": ["urn:twilight:" + offer.role]], "claims": [["path": ["lab_label"]]]]]]
++    let metadata: [String: Any] = ["vp_formats_supported": ["dc+sd-jwt": [
++      "sd-jwt_alg_values": ["ES256"], "kb-jwt_alg_values": ["ES256"]]]]
++    func json(_ value: [String: Any]) throws -> String {
++      String(decoding: try JSONSerialization.data(withJSONObject: value), as: UTF8.self)
++    }
++    var url = URLComponents()
++    url.scheme = "eudi-openid4vp"
++    url.host = "authorize"
++    url.queryItems = try [
++      ("client_id", offer.aud), ("response_type", "vp_token"), ("response_mode", "direct_post"),
++      ("response_uri", response), ("nonce", nonce), ("dcql_query", json(query)),
++      ("client_metadata", json(metadata)), ("state", JSONEncoder().encode(evidence).labBase64())
++    ].map { URLQueryItem(name: $0.0, value: $0.1) }
++    // URLComponents allows literal '+' in a query. The OpenID form parser treats it as space.
++    url.percentEncodedQuery = url.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
++    guard let result = url.url else { throw LabError.invalid("Cannot form presentation request") }
++    return result
++  }
++}
+diff --git a/Wallet/Wallet.plist b/Wallet/Wallet.plist
+index 92ca5e6..aa08b29 100644
+--- a/Wallet/Wallet.plist
++++ b/Wallet/Wallet.plist
+@@ -15,16 +15,12 @@
+ 			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+ 			<key>CFBundleURLSchemes</key>
+ 			<array>
+-				<string>eudi-openid4vp</string>
+-				<string>mdoc-openid4vp</string>
+-				<string>openid4vp</string>
+-				<string>haip-vp</string>
+-				<string>openid-credential-offer</string>
+-				<string>haip-vci</string>
+-				<string>rqes</string>
++				<string>twilightlab-openid4vp</string>
+ 			</array>
+ 		</dict>
+ 	</array>
++	<key>NSLocalNetworkUsageDescription</key>
++	<string>Exchange test presentations with your local Twilight reader.</string>
+ 	<key>CFBundleVersion</key>
+ 	<string>1</string>
+ 	<key>Changelog Url</key>

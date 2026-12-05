@@ -1,0 +1,47 @@
+\section{Evaluation}\label{sec:evaluation}
+\input{sections/07_lifecycle}
+
+\subsection{Simulation Setup}\label{sec:simsetup}
+An encounter is ready when the holder has a witness for an admitted checkpoint within the age limit. At an hourly publication boundary, both devices have been offline for $d$ hours. Before disconnection device $j$ had lag $L_j$. It holds $k$ consecutive checkpoints ending at epoch $n_j=\lfloor-(d+L_j)\rfloor$. Fresh overlap requires $|n_H-n_V|<k$ and $-\min(n_H,n_V)\le\Delta$. Designated offers only the verifier's latest checkpoint. The simulation assumes successful delivery and excludes proof failures and expiry during an encounter.
+
+Independent exponential and lognormal lags (log-scale $\sigma=1$) have mean $s$. Shared and independent exponential components of mean $s/2$ give correlation 0.5 and different marginals. We used $d\in\{1,6,24,72\}$ h, $s\in\{1,6,24\}$ h, $k\in\{1,4,24\}$ and $\Delta\in\{24,72,168\}$ h. Each of the 324 cells used 100,000 trials seeded by hashing 2027 and the parameters with SHA-256. The largest pointwise 95\% Wilson half-width was 0.31 percentage points.
+
+\subsection{Analytical Readiness and Saturation}
+When does more history stop helping? For publication period $p$, integer $d/p$ and independent exponential lags of mean $s$, let $q=\exp(-p/s)$. The additional lag periods $X=\lceil L_H/p\rceil-1$ and $Y=\lceil L_V/p\rceil-1$ satisfy $\Pr[X=x]=(1-q)q^x$. Summing the tails gives $\Pr[|X-Y|<k]=1-2q^k/(1+q)$.
+
+Freshness requires $X,Y\le A=\lfloor\Delta/p\rfloor-d/p-1$. Given $X=x$ and witnesses for the newest $1\le m\le k$ holder checkpoints, the witness window is $[x,x+m-1]$ and the offered window $[Y,Y+k-1]$. Combining their overlap with $0\le Y\le A$ gives readiness
+\[
+\sum_{x=0}^{A}(1-q)q^x
+ \left(q^{\max(0,x-k+1)}-q^{\min(A,x+m-1)+1}\right).
+\]
+For $A<0$ readiness is zero. At $m=k$ it equals fresh overlap. Once $k\ge A+1$, additional retention cannot help at fixed $m$: the added history exceeds the age budget. Exact enumeration and separately seeded Monte Carlo draws check the expression; it does not cover correlated or lognormal lags.
+
+With full witness history, Designated needs $X\le Y\le X+k-1$ and $Y\le A$. Carried admits fresh holder state, so $X\le A$ suffices and readiness is $1-q^{A+1}$. At $d=s=6$ h, $\Delta=24$ h and hourly publication, witness gains saturate at $m=18$. The companion artifact includes the analytical policy and witness-depth curves.
+
+\subsection{Retention and the Age Limit}
+Figure~\ref{fig:availability} shows fresh overlap for all 324 scenarios. With $d=s=6$ h, $\Delta=24$ h and full witnesses, exponential-lag overlap reached 8.1\%, 44.0\% and 90.5\% at $k=1,4,24$. In 162 cells, $k=1$ or $d\ge\Delta$, and retention added no ready encounters.
+\input{figures/fig_availability.tex}
+
+At $k=24$, Twilight gained 40.01--41.27 percentage points over Designated across the lag models (Table~\ref{tab:models}). For lognormal lags, hourly summation gave 39.87 points and paired simulation gave 40.01 (95\% Wilson interval 39.71--40.32).
+\input{tables/tab_policy_comparison.tex}
+
+\input{sections/07_exposure}
+
+\subsection{How Many Witnesses Must the Holder Retain?}
+With witnesses for the holder's newest $m\le k$ epochs, readiness requires $\min(n_H,n_V)\ge n_H-m+1$. On Table~\ref{tab:models}'s draws it was 49.4--56.2\% for $m=1$, 67.4--82.8\% for $m=4$ and 89.4--97.0\% for $m=24$. No field witness-loss rate was measured.
+
+A 24-state fixture added 128 background revocations per epoch and revoked the target in the last. Lists and depth-17 SHA-256 paths verified at their own trusted roots. All 23 earlier paths failed at the final root. Each path covered one index and excluded root authentication and metadata.
+
+\subsection{Completion with the Non-private Adapter}
+For each lag model we ran 1,000 encounters at $m=1,4,24$ on matched draws ($k=24$, $d=s=6$ h, $\Delta=24$ h). We used clear status bits, signed evidence, trusted keys, compatible suites, unused sessions and sufficient capacity. Receipt coincided with the offer. All 6,434 ready encounters out of 9,000 returned \texttt{VALID}. The remaining encounters lacked fresh overlap or witnesses. Exponential-model completion was 48.9\%, 65.0\% and 90.2\%, respectively; the artifact retains the counts and pointwise Wilson intervals.
+
+\subsection{Message Size and Local Processing Cost}\label{sec:cost}
+On an arm64 laptop (macOS 26.6.2, Python 3.12.4, cryptography 43.0.3), we timed 20,000 selections and 20,000 encodings with SHA-256 per size after 2,000 selection warm-ups. Inputs used ready witnesses, one issuer and suite, policy fields, a 32-byte challenge and 256-bit synthetic digests. Garbage collection was disabled. Chip model and session count were unrecorded.
+
+Checking a signed 131,072-bit list with 1,298 set bits took 376.5~$\mu$s (median, P95 407.1, 5,000 checks after 500 warm-ups). In 6,434 successful laptop presentations, median creation time after selection was 357.2~$\mu$s (P95 398.7) and verification took 892.5~$\mu$s (P95 976.8).
+
+\Needspace{9\baselineskip}
+Sizes exclude signatures, proofs and transport. At $k=24$, offers used 411 bytes for Designated and 2,701 for Twilight (Table~\ref{tab:micro}).
+\input{tables/tab_kernel_cost.tex}
+
+\FloatBarrier

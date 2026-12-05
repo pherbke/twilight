@@ -1,0 +1,10 @@
+=== RUN   TestOfflineStatus
+    offline_test.go:106: result mode=none stage=initial index=3 status=revoked outcome=checked cached=false fetches=1 error=false
+    offline_test.go:106: result mode=none stage=offline index=3 status=unknown outcome=unavailable cached=false fetches=1 error=true
+    offline_test.go:106: result mode=none stage=offline index=0 status=unknown outcome=unavailable cached=false fetches=1 error=true
+    offline_test.go:106: result mode=disk stage=initial index=3 status=revoked outcome=checked cached=false fetches=1 error=false
+    offline_test.go:106: result mode=disk stage=offline index=3 status=revoked outcome=checked-cached cached=true fetches=0 error=false
+    offline_test.go:106: result mode=disk stage=offline index=0 status=valid outcome=checked-cached cached=true fetches=0 error=false
+--- PASS: TestOfflineStatus (0.04s)
+PASS
+ok  	twilight.example/offline-status-check	0.170s

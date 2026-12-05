@@ -1,0 +1,14 @@
+{
+  "designated_offer_bytes": 411,
+  "twilight_offer_bytes": 2701,
+  "empty_identity_envelope_bytes": 312,
+  "signed_body_bytes": 2806,
+  "canonical_body_bytes": 2742,
+  "raw_signature_bytes": 64,
+  "encoded_list_bytes": 2484,
+  "decoded_list_bytes": 16384,
+  "retained_24_signed_bodies_bytes": 67344,
+  "retained_24_decoded_lists_bytes": 393216,
+  "illustrative_response_json_bytes": 3008,
+  "scope": "No holder authentication, credential proof, transport framing, runtime object overhead or historical delta compression. 24-record storage extrapolates this one fixture; it is not a measured historical workload."
+}

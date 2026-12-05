@@ -1,0 +1,25 @@
+\section{The Twilight Protocol}
+Before disconnection both devices authenticate issuer checkpoints. Offline, the verifier offers the checkpoint identities it admits. The holder selects one and returns evidence for the verifier to check at receipt (Figure~\ref{fig:flow}).
+\input{figures/fig_preparation_encounter.tex}
+
+\paragraph{Preparation.}
+The first checkpoint sets the \mbox{high-water mark}. The next epoch must name its predecessor. Forward gaps need external authenticated consistency approval. The reader rejects observed conflicts before checking for lower incoming epochs, including backfill. Conflict evidence requires external retention. Duplicate and failed insertions leave state unchanged.
+
+\paragraph{Offer and selection.}
+The verifier authenticates the following offer using an unpredictable challenge of at least 128 bits
+\[
+O=(v,I,n_V,T_V,\tau,\Delta,S_V,\mathcal{P},ctx).
+\]
+Fields identify version, issuer, challenge, offer time, lifetime, age limit, admitted identities, proof suites and relying-party purpose. Canonical encoding fixes field order, time precision and domain separation. A wire profile must cap encoded size, identities, suites and parsing work; the typed kernel does not supply those limits.
+
+After excluding expired offers and observed conflicts, the holder selects the greatest eligible $(e,t_e)$ or defers. Its clock can abort selection. The verifier enforces freshness at receipt. A holder can withhold newer evidence, so a service requiring the latest checkpoint must offer it alone.
+
+The response $(C^*,\pi)$ must bind credential authenticity, holder possession and status assignment to the selected state and encounter. For credential $cred$ and witness $w$, the adapter must establish
+\[
+\mathcal{R}(R_e,d_O;cred,w)=1,\qquad
+ d_O=\mathsf{H}(dom\|\operatorname{encode}(O)\|I\|e\|h_e),
+\]
+where $dom=\texttt{Twilight/v1}$ and $\|$ denotes unambiguous concatenation. The authenticated body binds $R_e$ to $h_e$; $d_O$ binds that identity to the offer. A private adapter would additionally hide indices, witnesses, undisclosed attributes and stable identifiers.
+
+\paragraph{Receipt.}
+The verifier authenticates the inputs, requires $T_V\le T_R\le T_V+\tau$, checks offered membership and observed conflicts, and enforces expiry and age with clock margins. It verifies the credential/status evidence against $d_O$, returning authenticated non-revocation or revocation, or the failure decisions in Section~\ref{sec:model}. The application consumes the encounter to prevent reuse, then applies its denial policy.

@@ -1,0 +1,84 @@
+{
+  "scope": "Existing typed fixtures only: finite negative, control and documented-boundary cases. No fuzzing, network, independent security trials, probability bound or full protocol verification.",
+  "runs": [
+    {
+      "boundary": "authenticated_profile",
+      "test_methods": 14,
+      "verifier_calls": 18
+    },
+    {
+      "boundary": "status_only_adapter",
+      "test_methods": 10,
+      "verifier_calls": 13
+    }
+  ],
+  "counts": {
+    "authenticated_profile": {
+      "total_calls": 18,
+      "negative_cases": 16,
+      "negative_classes": {
+        "offer_binding": 2,
+        "time_or_clock": 4,
+        "credential_binding": 4,
+        "credential_time": 1,
+        "offer_authentication": 1,
+        "capacity": 2,
+        "admission": 1,
+        "session_replay": 1
+      },
+      "negative_outcomes": {
+        "REJECTED_EVIDENCE": 9,
+        "UNKNOWN_STALE": 2,
+        "OFFER_EXPIRED": 2,
+        "RESOURCE_DEFERRED": 2,
+        "NO_COMMON_EPOCH": 1
+      },
+      "negative_valid": 0,
+      "controls": {
+        "REVOKED": 1,
+        "VALID": 1
+      },
+      "documented_boundary_outcomes": {}
+    },
+    "status_only_adapter": {
+      "total_calls": 13,
+      "negative_cases": 10,
+      "negative_classes": {
+        "time": 2,
+        "checkpoint_metadata": 2,
+        "checkpoint_authentication": 1,
+        "checkpoint_encoding": 1,
+        "offer_consistency": 1,
+        "admission": 1,
+        "version_or_suite": 2
+      },
+      "negative_outcomes": {
+        "REJECTED_EVIDENCE": 8,
+        "NO_COMMON_EPOCH": 1,
+        "OFFER_EXPIRED": 1
+      },
+      "negative_valid": 0,
+      "controls": {
+        "VALID": 1,
+        "REVOKED": 1
+      },
+      "documented_boundary_outcomes": {
+        "VALID": 1
+      }
+    }
+  },
+  "results_sha256": "e870f2646d11030da498373292018e449d61b6cf8efed3d56ac0823cbb780c92",
+  "source_sha256": {
+    "evaluation/report_security_cases.py": "5cf2ea1574b5049067d16dfc06850f738a46dda55b61ba0a799b044e0ea6a68a",
+    "tests/test_presentation.py": "90d06e5d152f388544cb5a06da9d45a4aec4da96e0034e1ca8d0ffc659b7f7fb",
+    "tests/test_bitstring.py": "d6d80947c9d8d6408a30636a2cf450a237b0039d316c980cd856c81e97af2759",
+    "src/twilight/__init__.py": "268329eda7e19c899b88685d698540b6f68fc39b047985e5a06e72613c5bf48d",
+    "src/twilight/agreement.py": "dac52fbe7971c84353019b26b24cebe2eb1e4d828218b862feb7973ea244ad28",
+    "src/twilight/bitstring.py": "f79210622ce324b66d92182e8fa6468a44eb69b1904273319999c338f390a7e2",
+    "src/twilight/coverage.py": "48e728f13d3139cf82683c5ddc6085b02cd357f41f550ac84781bf34752b3dff",
+    "src/twilight/model.py": "9ff9994bf587cfd0eab6cbe1e488c3278f7cd5fb79985bfe30e6fa9a7556a6b2",
+    "src/twilight/presentation.py": "6f7163ec4498dbde4bc75f91328e0cc13b4f0404b3bd0f2ae0c717862cf086a5",
+    "src/twilight/proofs.py": "d10e47a5522297fd512cd0627a4c8cd3734effab119d5565479e8b7de0a6635d",
+    "src/twilight/store.py": "a3da0accfb474d37e02e7bb1590e6b6117c4a0672fab4a6670624534d5cc4f3a"
+  }
+}

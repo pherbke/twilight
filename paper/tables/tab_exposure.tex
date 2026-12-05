@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\caption{Checkpoint age in the exponential model with six hours offline, six-hour mean lag, 24 retained hourly checkpoints and a 24-hour age bound. Ready counts use 100,000 paired encounters. Median and P95 give the age in hours of the newest eligible checkpoint. The final columns give the percentages of ready encounters in which the newest or any eligible checkpoint predates revocation, assumed 12 hours before receipt.}
+\label{tab:exposure}
+\centering
+\setlength{\tabcolsep}{5pt}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Ready & Median/P95 & Newest (\%) & Any (\%) \\
+\midrule
+\csname @@input\endcsname results/exposure_rows.tex 
+\bottomrule
+\end{tabular}
+\end{table}
